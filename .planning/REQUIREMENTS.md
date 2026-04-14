@@ -94,54 +94,58 @@
 
 ## Traceability
 
-Fylles ut under roadmap-opprettelse.
-
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FARGE-01 | TBD | Pending |
-| FARGE-02 | TBD | Pending |
-| FARGE-03 | TBD | Pending |
-| FARGE-04 | TBD | Pending |
-| FARGE-05 | TBD | Pending |
-| FARGE-06 | TBD | Pending |
-| FARGE-07 | TBD | Pending |
-| FARGE-08 | TBD | Pending |
-| ANTR-01 | TBD | Pending |
-| ANTR-02 | TBD | Pending |
-| ANTR-03 | TBD | Pending |
-| ANTR-04 | TBD | Pending |
-| ANTR-05 | TBD | Pending |
-| ANTR-06 | TBD | Pending |
-| ANTR-07 | TBD | Pending |
-| PERS-01 | TBD | Pending |
-| PERS-02 | TBD | Pending |
-| PERS-03 | TBD | Pending |
-| PERS-04 | TBD | Pending |
-| PERS-05 | TBD | Pending |
-| GARD-01 | TBD | Pending |
-| GARD-02 | TBD | Pending |
-| GARD-03 | TBD | Pending |
-| GARD-04 | TBD | Pending |
-| GARD-05 | TBD | Pending |
-| GARD-06 | TBD | Pending |
-| GARD-07 | TBD | Pending |
-| HJUL-01 | TBD | Pending |
-| HJUL-02 | TBD | Pending |
-| HJUL-03 | TBD | Pending |
-| HJUL-04 | TBD | Pending |
-| UI-01 | TBD | Pending |
-| UI-02 | TBD | Pending |
-| UI-03 | TBD | Pending |
-| UI-04 | TBD | Pending |
-| UI-05 | TBD | Pending |
-| UI-06 | TBD | Pending |
-| UI-07 | TBD | Pending |
+| FARGE-01 | Phase 1 | Pending |
+| FARGE-02 | Phase 1 | Pending |
+| FARGE-03 | Phase 1 | Pending |
+| FARGE-04 | Phase 1 | Pending |
+| FARGE-05 | Phase 1 | Pending |
+| FARGE-06 | Phase 1 | Pending |
+| FARGE-07 | Phase 1 | Pending |
+| FARGE-08 | Phase 1 | Pending |
+| ANTR-01 | Phase 1 | Pending |
+| ANTR-02 | Phase 1 | Pending |
+| ANTR-03 | Phase 1 | Pending |
+| ANTR-04 | Phase 4 | Pending |
+| ANTR-05 | Phase 4 | Pending |
+| ANTR-06 | Phase 4 | Pending |
+| ANTR-07 | Phase 4 | Pending |
+| PERS-01 | Phase 2 | Pending |
+| PERS-02 | Phase 2 | Pending |
+| PERS-03 | Phase 2 | Pending |
+| PERS-04 | Phase 2 | Pending |
+| PERS-05 | Phase 2 | Pending |
+| GARD-01 | Phase 3 | Pending |
+| GARD-02 | Phase 3 | Pending |
+| GARD-03 | Phase 3 | Pending |
+| GARD-04 | Phase 3 | Pending |
+| GARD-05 | Phase 3 | Pending |
+| GARD-06 | Phase 3 | Pending |
+| GARD-07 | Phase 3 | Pending |
+| HJUL-01 | Phase 4 | Pending |
+| HJUL-02 | Phase 4 | Pending |
+| HJUL-03 | Phase 4 | Pending |
+| HJUL-04 | Phase 4 | Pending |
+| UI-01 | Phase 3 | Pending |
+| UI-02 | Phase 3 | Pending |
+| UI-03 | Phase 3 | Pending |
+| UI-04 | Phase 3 | Pending |
+| UI-05 | Phase 3 | Pending |
+| UI-06 | Phase 3 | Pending |
+| UI-07 | Phase 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 38 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 38 ⚠️
+- Mapped to phases: 38
+- Unmapped: 0
+
+**By phase:**
+- Phase 1 (Fargemotor): 11 requirements — FARGE-01..08, ANTR-01..03
+- Phase 2 (Data & Tilstand): 5 requirements — PERS-01..05
+- Phase 3 (Garderobe): 13 requirements — GARD-01..07, UI-01..06
+- Phase 4 (Antrekk, Fargehjul & Polish): 9 requirements — ANTR-04..07, HJUL-01..04, UI-07
 
 ---
 *Requirements defined: 2026-04-14*
-*Last updated: 2026-04-14 after initial definition*
+*Last updated: 2026-04-14 — traceability populated after roadmap creation*
