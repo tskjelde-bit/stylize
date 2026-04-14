@@ -53,12 +53,12 @@
 
 ### UI / Presentasjon
 
-- [ ] **UI-01**: All UI-tekst er på norsk (nb-NO); strenger sentralisert i typet dictionary
-- [ ] **UI-02**: Mørkt editorial/magasin-tema: off-black bakgrunn (ikke ren #000), serif display + sans body, maks én accent-farge, typografi-først-estetikk
-- [ ] **UI-03**: Mobile-first-layout; ingen generiske SaaS-komponentbiblioteker (ingen shadcn/DaisyUI/Flowbite)
-- [ ] **UI-04**: CSS-basert iPhone-device-frame vises på desktop (≥641px); skjules på ekte mobil (≤640px) hvor appen fyller skjermen
-- [ ] **UI-05**: Appen inne i device-frame bruker `svh`/`%`/`rem` for høyde — ikke `vh` — og har ett enkelt scroll-kontekst (ingen doble scrollbars)
-- [ ] **UI-06**: Topp-navigasjon mellom to tabs: Garderobe | Antrekk
+- [x] **UI-01**: All UI-tekst er på norsk (nb-NO); strenger sentralisert i typet dictionary
+- [x] **UI-02**: Mørkt editorial/magasin-tema: off-black bakgrunn (ikke ren #000), serif display + sans body, maks én accent-farge, typografi-først-estetikk
+- [x] **UI-03**: Mobile-first-layout; ingen generiske SaaS-komponentbiblioteker (ingen shadcn/DaisyUI/Flowbite)
+- [x] **UI-04**: CSS-basert iPhone-device-frame vises på desktop (≥641px); skjules på ekte mobil (≤640px) hvor appen fyller skjermen
+- [x] **UI-05**: Appen inne i device-frame bruker `svh`/`%`/`rem` for høyde — ikke `vh` — og har ett enkelt scroll-kontekst (ingen doble scrollbars)
+- [x] **UI-06**: Topp-navigasjon mellom to tabs: Garderobe | Antrekk
 - [ ] **UI-07**: Tap-targets ≥44×44px på mobil; `:hover`-effekter gated bak `@media (hover: hover)`
 
 ## v2 Requirements
@@ -127,12 +127,12 @@
 | HJUL-02 | Phase 4 | Pending |
 | HJUL-03 | Phase 4 | Pending |
 | HJUL-04 | Phase 4 | Pending |
-| UI-01 | Phase 3 | Pending |
-| UI-02 | Phase 3 | Pending |
-| UI-03 | Phase 3 | Pending |
-| UI-04 | Phase 3 | Pending |
-| UI-05 | Phase 3 | Pending |
-| UI-06 | Phase 3 | Pending |
+| UI-01 | Phase 3 | Complete |
+| UI-02 | Phase 3 | Complete |
+| UI-03 | Phase 3 | Complete |
+| UI-04 | Phase 3 | Complete |
+| UI-05 | Phase 3 | Complete |
+| UI-06 | Phase 3 | Complete |
 | UI-07 | Phase 4 | Pending |
 
 **Coverage:**
