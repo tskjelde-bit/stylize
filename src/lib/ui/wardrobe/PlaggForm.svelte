@@ -214,13 +214,21 @@
     letter-spacing: -0.01em;
   }
   .close {
+    /* UI-07 — grow the tap target to 44×44 without growing the × glyph.
+       inline-flex centring keeps the glyph visually the same size; the
+       interactive region expands to meet the spec. */
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: transparent;
     border: none;
     color: var(--color-text-dim);
     font-size: 24px;
     line-height: 1;
     cursor: pointer;
-    padding: 4px 8px;
+    padding: 0;
   }
   .form {
     display: flex;

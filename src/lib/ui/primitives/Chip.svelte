@@ -31,6 +31,9 @@
 
 <style>
   .chip {
+    /* UI-07 — editorial proportions stay exactly as approved in Phase 3;
+       the tap target grows via an invisible ::before pseudo below. */
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -46,6 +49,19 @@
     color: var(--color-text-dim);
     cursor: pointer;
     transition: border-color 120ms ease;
+  }
+  /* Invisible hit-area expansion: inflates the clickable zone ~18px vertically
+     (chip is ~27px tall; -9px on each side yields ≥44px). Preserves editorial
+     proportions (Research Open Q3). */
+  button.chip::before {
+    content: '';
+    position: absolute;
+    inset: -9px;
+    z-index: 0;
+  }
+  .chip > :global(*) {
+    position: relative;
+    z-index: 1;
   }
   span.chip {
     cursor: default;
