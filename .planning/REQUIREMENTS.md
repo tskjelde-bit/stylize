@@ -7,10 +7,10 @@
 
 ### Garderobe
 
-- [ ] **GARD-01**: Bruker kan legge til plagg med navn (tekst), kategori (overdel/underdel/sko/ytterplagg/tilbehør) og farge
-- [ ] **GARD-02**: Bruker velger farge via HSL color picker (2D hue×lightness + saturation-slider + hex-input + live swatch); ikke native `<input type="color">`
-- [ ] **GARD-03**: Bruker kan redigere eksisterende plagg (navn, kategori, farge)
-- [ ] **GARD-04**: Bruker kan slette plagg
+- [x] **GARD-01**: Bruker kan legge til plagg med navn (tekst), kategori (overdel/underdel/sko/ytterplagg/tilbehør) og farge
+- [x] **GARD-02**: Bruker velger farge via HSL color picker (2D hue×lightness + saturation-slider + hex-input + live swatch); ikke native `<input type="color">`
+- [x] **GARD-03**: Bruker kan redigere eksisterende plagg (navn, kategori, farge)
+- [x] **GARD-04**: Bruker kan slette plagg
 - [x] **GARD-05**: Garderobe vises som grid med fargeprikk + navn + kategori per plagg
 - [x] **GARD-06**: Bruker kan filtrere garderobe på kategori (chip-basert)
 - [x] **GARD-07**: Tom garderobe viser onboarding-hint ("Legg til ditt første plagg") med tydelig CTA
@@ -116,10 +116,10 @@
 | PERS-03 | Phase 2 | Complete |
 | PERS-04 | Phase 2 | Complete |
 | PERS-05 | Phase 2 | Complete |
-| GARD-01 | Phase 3 | Pending |
-| GARD-02 | Phase 3 | Pending |
-| GARD-03 | Phase 3 | Pending |
-| GARD-04 | Phase 3 | Pending |
+| GARD-01 | Phase 3 | Complete |
+| GARD-02 | Phase 3 | Complete |
+| GARD-03 | Phase 3 | Complete |
+| GARD-04 | Phase 3 | Complete |
 | GARD-05 | Phase 3 | Complete |
 | GARD-06 | Phase 3 | Complete |
 | GARD-07 | Phase 3 | Complete |

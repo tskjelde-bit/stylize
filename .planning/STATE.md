@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-04-14T12:31:24.277Z"
+last_updated: "2026-04-14T12:44:27.366Z"
 progress:
   total_phases: 3
   completed_phases: 2
   total_plans: 11
-  completed_plans: 9
+  completed_plans: 10
 ---
 
 # Project State
@@ -23,19 +23,19 @@ See: .planning/PROJECT.md (updated 2026-04-14)
 ## Current Position
 
 Phase: 3 of 4 (Garderobe) — IN PROGRESS
-Current Plan: 3 of 4
+Current Plan: 4 of 4
 Total Plans in Phase: 4
-Status: Plan 03-02 complete — display garderobe surface shipped (PlaggCard + WardrobeGrid + CategoryFilter + EmptyState + WardrobeView), wired into App.svelte's garderobe tab. Reactive read path `wardrobeStore.plagg → $derived visiblePlagg → WardrobeGrid → PlaggCard` established. formMode $state plumbed in WardrobeView for Plan 03-03 to render PlaggForm gated by `{#if formMode !== 'closed'}`. All gates green: svelte-check 0/0, lint 0, build OK, 174/174 tests pass. Requirements GARD-05, GARD-06, GARD-07 now observable. Ready for Plan 03-03 (PlaggForm + HSL ColorPicker mutation surface).
-Last activity: 2026-04-14 — 03-02 display surface landed in 2 atomic commits (20f7be4 Task 1 PlaggCard+Grid+Filter+Empty, 19ba5f4 Task 2 WardrobeView+App.svelte); two auto-fixes (Rule 3 blocking: Svelte 5 `state_referenced_locally` on `void formMode` → replaced with empty `{#if}` placeholder block; Rule 1 bug: missing standard `line-clamp` alongside `-webkit-line-clamp` in PlaggCard).
+Status: Plan 03-03 complete — ColorPicker (custom 2D HSL plane + sat slider + hex + 140px live swatch; pointer-capture + touch-action:none; culori hex I/O) and PlaggForm (absolutely-positioned modal, NOT native <dialog>; add/edit/delete CRUD + inline delete confirm) shipped; WardrobeView renders PlaggForm gated on formMode; nb.picker.planeAriaLabel added for i18n discipline. All gates green: svelte-check 0/0, lint 0, build OK, 174/174 tests pass, dev server boots HTTP 200. Requirements GARD-01..04 now observable; full GARD-01..07 surface complete. Ready for Plan 03-04 (component tests + editorial-aesthetic human checkpoint).
+Last activity: 2026-04-14 — 03-03 mutation surface landed in 2 atomic commits (3dd72e1 Task 1 ColorPicker, 5306d80 Task 2 PlaggForm + WardrobeView wiring + nb entry); three auto-fixes (Rule 3 blocking × 2: Svelte 5 `state_referenced_locally` on PlaggForm mode/plaggId → wrapped in `untrack()`; exactOptionalPropertyTypes mismatch on `plaggId?: string` → `plaggId?: string | undefined`; Rule 1 bug: hardcoded Norwegian aria-label in ColorPicker → routed through nb.picker.planeAriaLabel).
 
-Progress: [████████░░] 82%
+Progress: [█████████░] 91%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 9
+- Total plans completed: 10
 - Average duration: 4.3m
-- Total execution time: 39m
+- Total execution time: 43m
 
 **By Phase:**
 
@@ -43,11 +43,11 @@ Progress: [████████░░] 82%
 |-------|-------|-------|----------|
 | 01-fargemotor | 4 | 18m | 4.5m |
 | 02-data-tilstand | 3 | 9m | 3.0m |
-| 03-garderobe | 2 | 12m | 6.0m |
+| 03-garderobe | 3 | 16m | 5.3m |
 
 **Recent Trend:**
-- Last 5 plans: 02-data-tilstand P02 (4m), 02-data-tilstand P03 (1m), 03-garderobe P01 (9m), 03-garderobe P02 (3m)
-- Trend: 03-02 (3m) was fast because Plan 03-01 pre-shipped every primitive + token + dictionary entry this plan needed — pure composition, no new deps, five new files that lean entirely on foundation work. Two auto-fixes (Rule 3 Svelte 5 `state_referenced_locally`; Rule 1 CSS `line-clamp` compat) resolved inline without scope creep.
+- Last 5 plans: 02-data-tilstand P03 (1m), 03-garderobe P01 (9m), 03-garderobe P02 (3m), 03-garderobe P03 (4m)
+- Trend: 03-03 (4m) shipped the full mutation surface (ColorPicker + PlaggForm + WardrobeView wiring) with 3 inline auto-fixes (2 × Rule 3 Svelte 5 / TS strict mode compile-errata in the authored templates, 1 × Rule 1 i18n discipline on aria-label). Plans 03-01 pre-shipped every primitive + token + dictionary entry 03-03 needed, and 03-02 pre-plumbed the formMode $state and {#if} placeholder; 03-03 was nearly pure composition despite building the most complex UI in the phase.
 
 *Updated after each plan completion*
 | Phase 01-fargemotor P01 | 6m | 3 tasks | 22 files |
@@ -59,6 +59,7 @@ Progress: [████████░░] 82%
 | Phase 02-data-tilstand P03 | 1m | 3 tasks | 2 files |
 | Phase 03-garderobe P01 | 9m | 2 tasks | 13 files |
 | Phase 03-garderobe P02 | 3m | 2 tasks | 6 files |
+| Phase 03-garderobe P03 | 4m | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -122,6 +123,17 @@ Recent decisions affecting current work:
 - [Phase 03-garderobe P02]: Toolbar stacked (filter row + CTA row) with hairline bottom border — Norwegian chip labels (YTTERPLAGG + TILBEHØR) + bone CTA would overflow 361px inner width side-by-side; vertical rhythm over horizontal cram
 - [Phase 03-garderobe P02]: [Rule 3 - Blocking] `void formMode` top-level read triggered Svelte 5 `state_referenced_locally` warning (captures initial value, not reactive cell); replaced with reactive empty-block placeholder pattern in template — satisfies Svelte + TS strict + ESLint simultaneously and sets a precedent for any future plan that needs to "own state now, render later"
 - [Phase 03-garderobe P02]: [Rule 1 - Bug] `-webkit-line-clamp: 2` without companion standard `line-clamp: 2` fired a Svelte CSS compatibility warning — fixed by adding the un-prefixed property; the un-prefixed `line-clamp` gained broad browser support in 2024
+- [Phase 03-garderobe P03]: Custom HSL picker (NOT native `<input type="color">`) — 2D hue×lightness plane + dedicated saturation slider + hex input + live swatch; native picker opens OS colour dialog (breaks editorial aesthetic, inconsistent mobile UX); custom picker lets us render live swatch at PlaggCard dot scale for true WYSIWYG (Pitfall 10)
+- [Phase 03-garderobe P03]: Live swatch sized at 140px to match PlaggCard hero-dot scale — the user sees exactly the committed colour at true scale before saving; plan's draft 56px upgraded to 140px (plan explicitly permitted 80-120px; 140px locks Pitfall 10 WYSIWYG invariant)
+- [Phase 03-garderobe P03]: pointer-capture + touch-action:none pair — `setPointerCapture(e.pointerId)` on pointerdown + `touch-action: none` on BOTH plane and slider (Pitfall 18); one without the other leaves iOS Safari stealing vertical drags; this pair is the generic contract for any future custom drag-to-set widget in this project
+- [Phase 03-garderobe P03]: Modal as `<div role="dialog">` with `position: absolute; inset: 0`, NOT native `<dialog>` (Pattern 7 / Pitfall 12) — native `<dialog>` uses `position: fixed` relative to viewport which escapes the transformed device frame; `.wardrobe-view` gets `position: relative` so the backdrop anchors to the tab's render area (keeps modal INSIDE device frame on desktop AND inside fullscreen on mobile)
+- [Phase 03-garderobe P03]: Inline delete confirm card (not a nested modal) — single-step mental model; nested dialogs are verification fatigue (Pitfall 7); confirm expands below the Slett plagg button inside the same panel; Escape dismisses confirm first before closing the form
+- [Phase 03-garderobe P03]: lastError surfaces inline in bone accent with `role="alert"`, NOT red — the app's editorial palette has no red; the single bone accent is the alert signal; form stays open on error so user can retry without losing typed data
+- [Phase 03-garderobe P03]: Hex input preserves last valid HSL on invalid typing — `onHexInput` only writes `value` when `hexToHsl` returns non-null; intermediate typing (`#ff`, `#ff0`) leaves plane + swatch unchanged via local `hexDraft` $state
+- [Phase 03-garderobe P03]: Plane keyboard a11y: arrows ±1 / Shift+arrows ±10 / Home+End snap hue to 0/360; `role="slider"` + `aria-valuemin/max/now` on hue — not WCAG-perfect 2D input (hard problem per RESEARCH Open Q4) but covers keyboard users adequately
+- [Phase 03-garderobe P03]: [Rule 3 - Blocking × 2] PlaggForm initial-props reads triggered Svelte 5 `state_referenced_locally` on `mode`/`plaggId` — wrapped `existingPlagg` ternary in `untrack(() => ...)` from `svelte`; this is the runes-native way to express "yes, initial value is what I want" (form is keyed on mode/plaggId in parent → remount per open → props cannot mutate mid-life); sets a precedent for all keyed form components in Phase 4
+- [Phase 03-garderobe P03]: [Rule 3 - Blocking] `exactOptionalPropertyTypes` mismatch — `plaggId?: string` (optional but if present, must be string) vs `plaggId?: string | undefined` (may be omitted OR explicitly undefined); parent's ternary emits explicit `undefined` so `| undefined` is required; sets style guide: optional props that may receive explicit undefined must declare it
+- [Phase 03-garderobe P03]: [Rule 1 - Bug] Hardcoded `aria-label="Fargetone og lyshet"` in ColorPicker → routed through new `nb.picker.planeAriaLabel` entry; maintains zero-hardcoded-Norwegian discipline in `src/lib/ui/wardrobe/*`
 
 ### Pending Todos
 
@@ -136,5 +148,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-04-14
-Stopped at: Completed 03-02-PLAN.md — display garderobe surface shipped. Five new components under `src/lib/ui/wardrobe/`: PlaggCard (hero HSL dot with 1px hairline for near-black visibility, Inter navn + uppercase kategori label), WardrobeGrid (2-col at 393px inner width, list semantics), CategoryFilter ($bindable Kategori|'alle', single-select toggle-to-alle, flex-wrap for Norwegian labels), EmptyState (typography-only onboarding + bone CTA), WardrobeView (composition owning selectedKategori + formMode $state, $derived visiblePlagg + isEmpty, stacked toolbar). App.svelte renders <WardrobeView /> in the garderobe tab branch. formMode plumbed for Plan 03-03 to render PlaggForm inside WardrobeView gated by {#if formMode !== 'closed'}. Commits: 20f7be4 (Task 1 four display components), 19ba5f4 (Task 2 WardrobeView + App.svelte wiring). Two auto-fixes: Rule 3 blocking `void formMode` → reactive empty-block placeholder; Rule 1 CSS `line-clamp` compat. All gates clean: svelte-check 0/0, lint 0, build OK, 174/174 tests pass, no vh units, no hardcoded Norwegian. Requirements GARD-05, GARD-06, GARD-07 observable. Ready for Plan 03-03 (PlaggForm + custom HSL 2D ColorPicker mutation surface).
+Stopped at: Completed 03-03-PLAN.md — ColorPicker + PlaggForm mutation surface shipped. Two new components under `src/lib/ui/wardrobe/`: ColorPicker (custom 2D HSL plane + dedicated saturation slider + hex input with culori ↔ HSL conversion + 140px live swatch at PlaggCard hero-dot scale; pointer-capture + touch-action:none on both plane and slider; keyboard a11y: arrows ±1, Shift+arrows ±10, Home/End snap hue; $bindable<HSL> value prop), PlaggForm (absolutely-positioned modal with navn + kategori Chip row + ColorPicker + save/cancel; edit mode adds tertiary underlined Slett plagg → inline confirm card; ESC/backdrop/× close; first-input autofocus; lastError inline surface in bone accent). WardrobeView gained `position: relative` and renders PlaggForm conditionally on formMode. nb.picker.planeAriaLabel added for i18n discipline. Commits: 3dd72e1 (Task 1 ColorPicker), 5306d80 (Task 2 PlaggForm + WardrobeView wiring + nb entry). Three auto-fixes: Rule 3 blocking × 2 (state_referenced_locally on PlaggForm mode/plaggId → untrack(); exactOptionalPropertyTypes mismatch → plaggId?: string | undefined); Rule 1 bug (hardcoded aria-label → nb.picker.planeAriaLabel). All gates clean: svelte-check 0/0, lint 0, build OK, 174/174 tests pass, dev boots HTTP 200, no native <dialog>, no hardcoded Norwegian. Requirements GARD-01..04 observable; full GARD-01..07 surface complete. Ready for Plan 03-04 (component tests + editorial-aesthetic human checkpoint).
 Resume file: None
