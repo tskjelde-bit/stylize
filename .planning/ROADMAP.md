@@ -60,7 +60,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Bruker kan legge til et plagg med navn, kategori (overdel/underdel/sko/ytterplagg/tilbehør) og farge via en 2D hue×lightness-picker med saturation-slider, hex-input og live swatch — ikke native `<input type="color">`
   4. Bruker kan redigere og slette eksisterende plagg; garderoben vises som grid med fargeprikk + navn + kategori og kan filtreres på kategori via chips
   5. Tom garderobe viser norsk onboarding-hint ("Legg til ditt første plagg") med tydelig CTA; alle UI-strenger leses fra sentralisert typet `nb.ts`-dictionary
-**Plans**: TBD
+**Plans**: 4 plans
+  - [ ] 03-01-PLAN.md — Editorial foundation: design tokens + @fontsource variable fonts + nb.ts dictionary + DeviceFrame + StatusBar + Header + primitives
+  - [ ] 03-02-PLAN.md — Display garderobe: PlaggCard + WardrobeGrid + CategoryFilter + EmptyState + WardrobeView wired into App.svelte
+  - [ ] 03-03-PLAN.md — Mutation: custom HSL 2D ColorPicker + PlaggForm modal (add/edit/delete) inside .app-viewport
+  - [ ] 03-04-PLAN.md — Component tests (PlaggCard, CategoryFilter, ColorPicker) + human editorial-aesthetic checkpoint
 
 ### Phase 4: Antrekk, Fargehjul & Polish
 **Goal**: Antrekk-fanen leverer payoffen — rangerte antrekk-kort med total-score, harmoni-breakdown per fargepar, 60-30-10 proporsjonal bar, og et interaktivt SVG-fargehjul som plotter og tegner harmoni-akkorder for valgt antrekk. Avslutter med en mobil-polish-pass på tap-targets og hover-gating.
@@ -83,7 +87,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Fargemotor | 4/4 | Complete    | 2026-04-14 |
 | 2. Data & Tilstand | 3/3 | Complete    | 2026-04-14 |
-| 3. Garderobe | 0/TBD | Not started | - |
+| 3. Garderobe | 0/4 | Not started | - |
 | 4. Antrekk, Fargehjul & Polish | 0/TBD | Not started | - |
 
 ---
