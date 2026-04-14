@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-04-14T14:30:21.677Z"
+last_updated: "2026-04-14T16:23:00Z"
 progress:
-  total_phases: 3
+  total_phases: 4
   completed_phases: 3
-  total_plans: 11
-  completed_plans: 11
+  total_plans: 14
+  completed_plans: 13
 ---
 
 # Project State
@@ -18,24 +18,24 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-14)
 
 **Core value:** Brukeren får objektivt godt harmonerende antrekksforslag fra sin egen garderobe, uten å stole på AI eller magefølelse — ren fargeteori, transparent score, tydelig forklaring.
-**Current focus:** Phase 3 — Garderobe
+**Current focus:** Phase 4 — Antrekk, Fargehjul & Polish
 
 ## Current Position
 
-Phase: 3 of 4 (Garderobe) — COMPLETE
-Current Plan: 4 of 4
-Total Plans in Phase: 4
-Status: Phase 3 complete — Plan 03-04 shipped 17 component tests (PlaggCard, CategoryFilter, ColorPicker; 174 → 191 tests all green) + human editorial-aesthetic checkpoint approved via 36-point protocol with two inline layout fixes applied (viewport-fit frame scaling for short laptops + full-screen modal backdrop via flex-height chain; UI-01 lang attribute corrected to nb-NO). Vitest + Svelte 5 integration pattern established: resolve.conditions:['browser'] in vite.config.ts + $bindable test helpers wrapping parent state in $state runes + jsdom hsl()-to-rgb() tolerance. All 13 Phase 3 requirements (GARD-01..07 + UI-01..06) observable in the running app. Ready for Phase 4 (Antrekk, Fargehjul & Polish).
-Last activity: 2026-04-14 — 03-04 closed Phase 3 in 2 atomic commits (0eae2c5 Task 1 component tests + vite browser config + helper patterns, fc4d57b Task 2 editorial fixes); six auto-fixes inline (Rule 3 × 2 blocking test-infra; Rule 1 × 3 jsdom serialisation + frame clipping + modal backdrop; Rule 2 × 1 lang="nb-NO" a11y). Human editorial verdict: "perfekt" after two narrow layout bug fixes applied live in the checkpoint window — no gap-closure plan needed.
+Phase: 4 of 4 (Antrekk, Fargehjul & Polish) — IN PROGRESS
+Current Plan: 2 of 3
+Total Plans in Phase: 3
+Status: Plan 04-02 complete — ColorWheel component shipped in 4 atomic commits (18 new unit tests for wheel.ts, 191→221 total; svelte-check + lint + build all clean). HJUL-01..04 satisfied: canvas-bitmap hue disc at devicePixelRatio (no conic-gradient, Safari-safe), polar plagg placement with phantom-hue collapse to center, HarmonyRule-keyed chord stroke + dasharray tables, CSS transitions on SVG attrs (240ms cubic-bezier) for reactive updates. Component isolated and unmounted — Plan 04-03 will wire it into AntrekkView. Plan 04-01 (OutfitCard primitives) landed concurrently in the same wave but hasn't published a SUMMARY yet; its commits dd938c0 + 8b85ac6 extended nb.ts with antrekk.hjul + antrekk.breakdown keys + shipped format.ts/HarmonyBreakdown/MissingCategoryHint/PlaggDotRow/ProportionBar components.
+Last activity: 2026-04-14 — Plan 04-02 shipped in 4 commits: a0beb2e (RED tests for wheel math + chord tables), 01dbd19 (GREEN — plaggToPoint + PAIR_INDICES + CHORD_STROKE + CHORD_DASH), 9f079b9 (ColorWheel.svelte SVG+canvas component), 0cdb4aa (Rule 1 fix — routed aria-label through nb.antrekk.hjul.ariaLabel after 04-01's dictionary extension landed mid-execution). One Rule 1 deviation (stale i18n reference after concurrent plan race) auto-fixed inline.
 
-Progress: [██████████] 100%
+Progress: [████████░░] 86% (12/14 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 11
-- Average duration: ~12.1m (inflated by 03-04's 100-min human-checkpoint window)
-- Total execution time: ~143m
+- Total plans completed: 13 (Phase 4 wave 1: 04-01 + 04-02 landed in parallel)
+- Average duration: ~11.4m (inflated by 03-04's 100-min human-checkpoint window)
+- Total execution time: ~151m
 
 **By Phase:**
 
@@ -44,6 +44,7 @@ Progress: [██████████] 100%
 | 01-fargemotor | 4 | 18m | 4.5m |
 | 02-data-tilstand | 3 | 9m | 3.0m |
 | 03-garderobe | 4 | 116m | 29m |
+| 04-antrekk-fargehjul-polish | 2/3 | ~8m | 4m |
 
 **Recent Trend:**
 - Last 5 plans: 03-garderobe P01 (9m), 03-garderobe P02 (3m), 03-garderobe P03 (4m), 03-garderobe P04 (~100m including human checkpoint)
@@ -61,6 +62,7 @@ Progress: [██████████] 100%
 | Phase 03-garderobe P02 | 3m | 2 tasks | 6 files |
 | Phase 03-garderobe P03 | 4m | 2 tasks | 4 files |
 | Phase 03-garderobe P04 | 100m | 2 tasks | 9 files |
+| Phase 04-antrekk-fargehjul-polish P02 | 4m | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -143,6 +145,14 @@ Recent decisions affecting current work:
 - [Phase 03-garderobe P04]: Full-screen modal backdrop via flex-height chain — html/body height:100% → `.app-viewport` flex column → view-level wrapper flex:1 → modal `position: absolute; inset: 0` → backdrop covers full screen regardless of content height; applies to any view-rendered modal inside a layout container; the `.wardrobe-view` required explicit flex:1 because its previous content-intrinsic height let the backdrop terminate above short content (empty-state backdrop was only ~120px)
 - [Phase 03-garderobe P04]: Human editorial checkpoint as live iteration — user-identified layout bugs (frame clipping, modal backdrop) were fixed inline within Task 2's execution window, not routed to a gap-closure plan; "approved with fixes" is a valid checkpoint outcome when fixes are narrow, localised (Rule 1/3 scope), and the user can re-verify in the same session
 - [Phase 03-garderobe P04]: UI-01 `index.html` lang attribute corrected from "en" to "nb-NO" — screen readers would announce content in English phonemes despite Norwegian-only UI; a11y + SEO fix with zero visual change (Rule 2 missing critical)
+- [Phase 04-antrekk-fargehjul-polish P02]: Canvas-bitmap hue disc over conic-gradient — Safari banding lock-out (Pitfall 8); `canvas.width = px*dpr` with SVG `<image width={size}>` downsample = Retina-crisp, no per-render cost after mount; re-render only if `size` prop mutates (stable in practice)
+- [Phase 04-antrekk-fargehjul-polish P02]: Inline HSL→RGB trig inside ColorWheel component — avoids culori import inside UI layer (Pitfall 12), keeps the component self-contained; the single-use function is 3 lines and doesn't warrant shared-helper extraction
+- [Phase 04-antrekk-fargehjul-polish P02]: `plaggToPoint.fill` always uses raw `hsl(...)` — neutral collapse only affects POSITION (placement at center), never the visible dot colour; a near-black plagg at center visually shows near-black, preserving the plagg's identity
+- [Phase 04-antrekk-fargehjul-polish P02]: CSS transitions on SVG attributes (cx/cy/x1/y1/x2/y2) — modern browsers interpolate natively at 240ms cubic-bezier(0.4,0,0.2,1); no rAF loop, no SMIL `<animate>`; Svelte 5's fine-grained reactivity updates attrs in place, the browser takes over animation
+- [Phase 04-antrekk-fargehjul-polish P02]: `Record<HarmonyRule, …>` lookup tables (CHORD_STROKE / CHORD_DASH) — TS rejects missing keys, tests iterate over `ALL_RULES: readonly HarmonyRule[]` to assert every variant is covered; any future addition to the HarmonyRule union will fail both TS and tests
+- [Phase 04-antrekk-fargehjul-polish P02]: Dot `{#each}` keyed by `plagg.id`, chord `{#each}` keyed by pair index (0..2) — plagg-id prevents DOM reuse across identity swaps so CSS transitions land on the intended dot; pair indices are positionally stable (3 chords always in the same order [top-bot, top-sho, bot-sho])
+- [Phase 04-antrekk-fargehjul-polish P02]: PAIR_INDICES constant mirrors scoreOutfit's [top-bot, top-sho, bot-sho] order — single source of truth prevents silent pair-shuffling bugs if the generator's pair order ever changes upstream
+- [Phase 04-antrekk-fargehjul-polish P02]: [Rule 1 - Bug] aria-label routed through `nb.antrekk.hjul.ariaLabel` after concurrent Plan 04-01 added the dictionary key mid-execution — initial file read saw no `hjul` key so a hardcoded constant was used as the plan's sanctioned fallback; the fix restored the zero-hardcoded-Norwegian discipline once the i18n key was available (Phase-3 precedent). Pattern for future parallel-wave plans: re-read i18n after committing if another plan in the same wave extends `nb`.
 
 ### Pending Todos
 
@@ -157,5 +167,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-04-14
-Stopped at: Completed 03-04-PLAN.md — Phase 3 closed. Task 1 shipped 17 Svelte 5 component tests (PlaggCard × 6, CategoryFilter × 5, ColorPicker × 6) with three Task-1 auto-fixes (Rule 3 × 2: vite.config.ts `resolve.conditions: ['browser']` so Vitest jsdom resolves Svelte to client entry; $bindable test helpers wrap parent state in $state runes via `.svelte.test.ts` extension; Rule 1: jsdom hsl()→rgb() normalisation tolerance). Task 2 human editorial checkpoint walked through the 36-point protocol; user identified two layout bugs and approved after inline fixes: (a) iPhone frame clipped on short laptop viewports — fixed via `--frame-fit-scale: min(1, calc((100svh - 48px) / {frame-height}))` + `transform: scale()` on `.bezel`; (b) PlaggForm backdrop covered only content-height — fixed via flex-height chain (.app-viewport flex column → .wardrobe-view flex:1 → EmptyState flex:1 center); additionally index.html lang corrected from "en" to "nb-NO" (UI-01 a11y). Final verdict: "perfekt". Commits: 0eae2c5 (Task 1 tests + vite config + helper patterns), fc4d57b (Task 2 fixes). All gates clean: 191/191 tests green (174 → 191), lint 0, build OK. All 13 Phase 3 requirements (GARD-01..07 + UI-01..06) observable. Editorial aesthetikk blocker resolved. Phase 3 complete; ready for Phase 4 (Antrekk, Fargehjul & Polish).
+Stopped at: Completed 04-02-PLAN.md — ColorWheel component shipped in 4 atomic commits (a0beb2e RED tests, 01dbd19 GREEN wheel.ts, 9f079b9 ColorWheel.svelte, 0cdb4aa Rule 1 i18n fix). 18 new wheel math unit tests (221 total, all green). HJUL-01..04 satisfied: canvas-bitmap hue disc at devicePixelRatio (Safari-banding-proof, no conic-gradient); polar plagg placement with phantom-hue collapse (chromatic at (effectiveHue-90°, sat·r), neutrals at center); HarmonyRule-keyed chord stroke + dasharray tables routed through var(--color-*) tokens; CSS transitions on SVG attrs (240ms cubic-bezier) for reactive animation on outfit swap. Component is unmounted — Plan 04-03 will wire it into AntrekkView alongside Plan 04-01's OutfitCard primitives (which landed in the same wave; commits dd938c0 + 8b85ac6). One Rule 1 deviation auto-fixed inline: initial file read saw no `nb.antrekk.hjul.ariaLabel` key, so the aria-label was hardcoded per plan's sanctioned fallback; once 04-01's dictionary extension landed, I re-routed the aria-label through the i18n path to maintain Phase-3 zero-hardcoded-Norwegian discipline. All gates clean: svelte-check 0, lint 0, 221/221 tests green. Phase 4 now 2/3 plans complete; only 04-03 (AntrekkView wiring + UI-07 tap-target audit + human editorial checkpoint) remains.
 Resume file: None

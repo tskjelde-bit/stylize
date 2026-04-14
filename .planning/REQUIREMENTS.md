@@ -38,10 +38,10 @@
 
 ### Fargehjul
 
-- [ ] **HJUL-01**: Interaktivt SVG-fargehjul viser hele hue-sirkelen (canvas-bitmap rendret én gang ved devicePixelRatio, brukt som `<image>` i SVG for å unngå Safari-banding)
-- [ ] **HJUL-02**: Hjulet plotter fargeprikker for plaggene i valgt antrekk, posisjonert på riktig hue og avstand fra sentrum basert på saturation
-- [ ] **HJUL-03**: Hjulet tegner linjer (chords) mellom fargeparene i antrekket, fargelagt/stylet etter hvilken harmoni-regel paret traff
-- [ ] **HJUL-04**: Hjulet oppdaterer reaktivt når valgt antrekk endres
+- [x] **HJUL-01**: Interaktivt SVG-fargehjul viser hele hue-sirkelen (canvas-bitmap rendret én gang ved devicePixelRatio, brukt som `<image>` i SVG for å unngå Safari-banding)
+- [x] **HJUL-02**: Hjulet plotter fargeprikker for plaggene i valgt antrekk, posisjonert på riktig hue og avstand fra sentrum basert på saturation
+- [x] **HJUL-03**: Hjulet tegner linjer (chords) mellom fargeparene i antrekket, fargelagt/stylet etter hvilken harmoni-regel paret traff
+- [x] **HJUL-04**: Hjulet oppdaterer reaktivt når valgt antrekk endres
 
 ### Persistens
 
@@ -123,10 +123,10 @@
 | GARD-05 | Phase 3 | Complete |
 | GARD-06 | Phase 3 | Complete |
 | GARD-07 | Phase 3 | Complete |
-| HJUL-01 | Phase 4 | Pending |
-| HJUL-02 | Phase 4 | Pending |
-| HJUL-03 | Phase 4 | Pending |
-| HJUL-04 | Phase 4 | Pending |
+| HJUL-01 | Phase 4 | Complete |
+| HJUL-02 | Phase 4 | Complete |
+| HJUL-03 | Phase 4 | Complete |
+| HJUL-04 | Phase 4 | Complete |
 | UI-01 | Phase 3 | Complete |
 | UI-02 | Phase 3 | Complete |
 | UI-03 | Phase 3 | Complete |
