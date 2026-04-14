@@ -45,11 +45,11 @@
 
 ### Persistens
 
-- [ ] **PERS-01**: Plagg lagres til `window.localStorage` med versjonert schema fra dag én (schemaVersion-nøkkel)
-- [ ] **PERS-02**: All `setItem` er wrappet i try/catch; QuotaExceededError og Safari private-mode (quota=0) håndteres uten app-krasj og viser norsk feilmelding
-- [ ] **PERS-03**: Korrupt JSON ved load logges og gjenopprettes til tom state uten å krasje appen
-- [ ] **PERS-04**: Atomic write-pattern (to-nøkkel) beskytter mot korrupt state ved krasj midt i skriving
-- [ ] **PERS-05**: Kun råplagg persisteres; antrekk-scores beregnes per sesjon
+- [x] **PERS-01**: Plagg lagres til `window.localStorage` med versjonert schema fra dag én (schemaVersion-nøkkel)
+- [x] **PERS-02**: All `setItem` er wrappet i try/catch; QuotaExceededError og Safari private-mode (quota=0) håndteres uten app-krasj og viser norsk feilmelding
+- [x] **PERS-03**: Korrupt JSON ved load logges og gjenopprettes til tom state uten å krasje appen
+- [x] **PERS-04**: Atomic write-pattern (to-nøkkel) beskytter mot korrupt state ved krasj midt i skriving
+- [x] **PERS-05**: Kun råplagg persisteres; antrekk-scores beregnes per sesjon
 
 ### UI / Presentasjon
 
@@ -111,11 +111,11 @@
 | ANTR-05 | Phase 4 | Pending |
 | ANTR-06 | Phase 4 | Pending |
 | ANTR-07 | Phase 4 | Pending |
-| PERS-01 | Phase 2 | Pending |
-| PERS-02 | Phase 2 | Pending |
-| PERS-03 | Phase 2 | Pending |
-| PERS-04 | Phase 2 | Pending |
-| PERS-05 | Phase 2 | Pending |
+| PERS-01 | Phase 2 | Complete |
+| PERS-02 | Phase 2 | Complete |
+| PERS-03 | Phase 2 | Complete |
+| PERS-04 | Phase 2 | Complete |
+| PERS-05 | Phase 2 | Complete |
 | GARD-01 | Phase 3 | Pending |
 | GARD-02 | Phase 3 | Pending |
 | GARD-03 | Phase 3 | Pending |

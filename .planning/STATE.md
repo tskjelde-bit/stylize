@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-last_updated: "2026-04-14T04:01:24.833Z"
+status: in-progress
+last_updated: "2026-04-14T06:15:41Z"
 progress:
-  total_phases: 1
+  total_phases: 4
   completed_phases: 1
-  total_plans: 4
-  completed_plans: 4
+  total_plans: 15
+  completed_plans: 5
 ---
 
 # Project State
@@ -18,40 +18,42 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-14)
 
 **Core value:** Brukeren får objektivt godt harmonerende antrekksforslag fra sin egen garderobe, uten å stole på AI eller magefølelse — ren fargeteori, transparent score, tydelig forklaring.
-**Current focus:** Phase 1 — Fargemotor
+**Current focus:** Phase 2 — Data & Tilstand
 
 ## Current Position
 
-Phase: 1 of 4 (Fargemotor) — COMPLETE
-Current Plan: 4 of 4 — COMPLETE
-Total Plans in Phase: 4
-Status: Phase 1 complete — ready for Phase 2 (tilstandslag)
-Last activity: 2026-04-14 — 01-04 generator + demo complete (generateOutfits Cartesian w/ argmax-shoe, 127/127 tests green, npm run demo exits 0 printing 12 ranked outfits; ANTR-01/02/03 done; FARGE-08 verified)
+Phase: 2 of 4 (Data & Tilstand)
+Current Plan: 2 of 3
+Total Plans in Phase: 3
+Status: Phase 2 in progress — Plan 02-01 complete (data persistence layer), ready for Plan 02-02 (wardrobeStore)
+Last activity: 2026-04-14 — 02-01 data layer complete (atomic two-key saveWardrobe + corrupt-recovery loadWardrobe; StorageResult<T> union; PERS-01..05 satisfied; 147/147 tests green)
 
-Progress: [██████████] 100%
+Progress: [███░░░░░░░] 33%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 4.5m
-- Total execution time: 18m
+- Total plans completed: 5
+- Average duration: 4.2m
+- Total execution time: 22m
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-fargemotor | 4 | 18m | 4.5m |
+| 02-data-tilstand | 1 | 4m | 4.0m |
 
 **Recent Trend:**
-- Last 5 plans: 01-fargemotor P01 (6m), 01-fargemotor P02 (3m), 01-fargemotor P03 (6m), 01-fargemotor P04 (3m)
-- Trend: steady — Phase 1 closed in 18 minutes total with one auto-fixed deviation per plan average; full suite 127 tests green, demo exits 0
+- Last 5 plans: 01-fargemotor P02 (3m), 01-fargemotor P03 (6m), 01-fargemotor P04 (3m), 02-data-tilstand P01 (4m)
+- Trend: steady — Phase 2 opened with 4-minute TDD data layer (20 new tests, 4 auto-fixed deviations — all Rule 3 blocking except one Rule 1 test-harness correction)
 
 *Updated after each plan completion*
 | Phase 01-fargemotor P01 | 6m | 3 tasks | 22 files |
 | Phase 01-fargemotor P02 | 3m | 3 tasks | 7 files |
 | Phase 01-fargemotor P03 | 6m | 2 tasks | 7 files |
 | Phase 01-fargemotor P04 | 3m | 2 tasks | 4 files |
+| Phase 02-data-tilstand P01 | 4m | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -81,6 +83,12 @@ Recent decisions affecting current work:
 - [Phase 01-fargemotor P04]: Strict-greater auto-shoe update (argmax) — ties keep first shoe in category order (stable-argmax convention, no hidden randomness)
 - [Phase 01-fargemotor P04]: newestCreatedAt = max(top, bot, sho) — surfaces newly-added plagg immediately; closes RESEARCH Open Question 3
 - [Phase 01-fargemotor P04]: Fixture-diversity smoke uses a purpose-built chromatic wardrobe — fixtureWardrobe's neutral dominance (top-12 all-noytral @ score 100) is correct engine behaviour, not a generator bug; Phase 4 tuning can lower NEUTRAL_BOTH_SCORE or MAX_BONUS to re-balance
+- [Phase 02-data-tilstand P01]: StorageResult<T = void> discriminated union is the sole boundary between persistence and UI — never throws; QuotaExceededError surfaces as { ok:false, reason: "Garderoben er full — slett noen plagg eller tøm lagret data." }
+- [Phase 02-data-tilstand P01]: Atomic write = serialize → setItem(:pending) → readback-verify → setItem(:main) → removeItem(:pending); load prefers KEY_MAIN → falls back to KEY_PENDING (crash-mid-write recovery) → empty wardrobe
+- [Phase 02-data-tilstand P01]: Migration chain is Record<number, (WardrobeData) => WardrobeData> — empty at v1; adding one entry when SCHEMA_VERSION bumps is the entire ceremony. Future-version data or missing step → reset to empty (logged)
+- [Phase 02-data-tilstand P01]: Corrupt JSON (syntactic or structural) backed up to klesmodell:wardrobe:corrupt:<Date.now()> and load returns empty (ok:true) — corruption is recoverable, not an error
+- [Phase 02-data-tilstand P01]: DOMException quota detection uses (err as DOMException & { code?: number }).code === 22 in addition to err.name === 'QuotaExceededError' — the cast preserves legacy-browser compatibility without widening the public DOMException type everywhere
+- [Phase 02-data-tilstand P01]: Vitest worker pool mis-parses comment containing the word "directive" as a real environment token — test file headers must avoid this substring
 
 ### Pending Todos
 
@@ -95,5 +103,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-04-14
-Stopped at: Completed 01-04-PLAN.md — Phase 1 closed. npm run demo prints 12 ranked outfits in ~366 ms; 127/127 tests green; FARGE-08 guard intact. Ready for Phase 2 (tilstandslag).
-Resume file: .planning/phases/02-tilstandslag/ (not yet planned)
+Stopped at: Completed 02-01-PLAN.md — Phase 2 data layer done. src/lib/data/ exports loadWardrobe, saveWardrobe, SCHEMA_VERSION, WardrobeData, StorageResult, KEY_MAIN, KEY_PENDING. 147/147 tests green; svelte-check 0 errors; eslint clean; FARGE-08 guard unchanged. Ready for 02-02 (wardrobeStore .svelte.ts).
+Resume file: .planning/phases/02-data-tilstand/02-02-PLAN.md
