@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-04-14T03:32:52.743Z"
+last_updated: "2026-04-14T03:38:05.913Z"
 progress:
   total_phases: 1
   completed_phases: 0
   total_plans: 4
-  completed_plans: 1
+  completed_plans: 2
 ---
 
 # Project State
@@ -23,32 +23,33 @@ See: .planning/PROJECT.md (updated 2026-04-14)
 ## Current Position
 
 Phase: 1 of 4 (Fargemotor)
-Current Plan: 2 of 4
+Current Plan: 3 of 4
 Total Plans in Phase: 4
 Status: In progress
-Last activity: 2026-04-14 — 01-01 scaffold complete (Vite 6 + Svelte 5 + TS 5.7 + Tailwind v4 + Vitest 4 + culori; constants/types/fixtures frozen; FARGE-08 enforced)
+Last activity: 2026-04-14 — 01-02 color-math primitives complete (hueDistance seam-safe, classifyNeutral multi-band, normalizeForScoring phantom-hue collapse; 71 tests green; FARGE-01/02/07 done)
 
-Progress: [██░░░░░░░░] 25%
+Progress: [█████░░░░░] 50%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 6m
-- Total execution time: 6m
+- Total plans completed: 2
+- Average duration: 4.5m
+- Total execution time: 9m
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-fargemotor | 1 | 6m | 6m |
+| 01-fargemotor | 2 | 9m | 4.5m |
 
 **Recent Trend:**
-- Last 5 plans: 01-fargemotor P01 (6m)
-- Trend: n/a (single sample)
+- Last 5 plans: 01-fargemotor P01 (6m), 01-fargemotor P02 (3m)
+- Trend: improving (P02 ~50% faster than P01 — scaffold overhead amortized)
 
 *Updated after each plan completion*
 | Phase 01-fargemotor P01 | 6m | 3 tasks | 22 files |
+| Phase 01-fargemotor P02 | 3m | 3 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -67,6 +68,9 @@ Recent decisions affecting current work:
 - [Phase 01-fargemotor]: Unified tsconfig.json (kept tsconfig.node.json) instead of scaffold's app/root split — so strict settings apply uniformly to svelte-check
 - [Phase 01-fargemotor]: Added typescript-eslint as dev dep to make eslint-plugin-svelte flat config parse <script lang="ts"> blocks (Rule 3 blocking fix)
 - [Phase 01-fargemotor]: FARGE-08 domain purity enforced via ESLint no-restricted-imports on src/lib/domain/** (provable fail, not convention)
+- [Phase 01-fargemotor P02]: hue.ts has no constants import — 360/180 are intrinsic geometry, not tunable thresholds (prevents accidental future drift)
+- [Phase 01-fargemotor P02]: normalizeForScoring branches on PHANTOM_* BEFORE delegating to classifyNeutral — the PHANTOM_* thresholds are the authoritative collapse gate and may diverge from classifier thresholds during Phase 4 tuning
+- [Phase 01-fargemotor P02]: warm-earth / cool-earth retain hue (beige H=35, navy H=220 are visually chromatic); only near-black / off-white / low-S collapse to effectiveHue=0
 
 ### Pending Todos
 
@@ -81,5 +85,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-04-14
-Stopped at: Completed 01-01-PLAN.md (scaffold + constants + types + fixtures) — ready for 01-02
-Resume file: .planning/phases/01-fargemotor/01-02-PLAN.md
+Stopped at: Completed 01-02-PLAN.md (hue + neutral + normalize — 71 tests green) — ready for 01-03
+Resume file: .planning/phases/01-fargemotor/01-03-PLAN.md
