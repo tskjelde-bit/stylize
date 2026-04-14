@@ -6,9 +6,11 @@
   import WardrobeGrid from './WardrobeGrid.svelte';
   import EmptyState from './EmptyState.svelte';
   import Button from '$lib/ui/primitives/Button.svelte';
+  import PlaggForm from './PlaggForm.svelte';
 
-  // formMode state lives here (not App.svelte) because Plan 03-03 wires PlaggForm
-  // as a sibling of WardrobeGrid inside this view. Plumbed but not yet rendered.
+  // formMode drives the mutation surface. Plan 03-03 renders PlaggForm as an
+  // absolutely-positioned overlay anchored to .wardrobe-view (NOT native <dialog>,
+  // which uses position: fixed and escapes the transformed device frame — Pattern 7).
   type FormMode = 'closed' | 'add' | { edit: string };
   let selectedKategori = $state<Kategori | 'alle'>('alle');
   let formMode = $state<FormMode>('closed');
@@ -30,31 +32,43 @@
   function openEdit(id: string): void {
     formMode = { edit: id };
   }
+  function closeForm(): void {
+    formMode = 'closed';
+  }
 </script>
 
-{#if isEmpty}
-  <EmptyState onAdd={openAdd} />
-{:else}
-  <div class="view">
-    <div class="toolbar">
-      <CategoryFilter bind:selected={selectedKategori} />
-      <Button variant="primary" onclick={openAdd}>
-        {nb.garderobe.addPlagg}
-      </Button>
+<div class="wardrobe-view">
+  {#if isEmpty}
+    <EmptyState onAdd={openAdd} />
+  {:else}
+    <div class="view">
+      <div class="toolbar">
+        <CategoryFilter bind:selected={selectedKategori} />
+        <Button variant="primary" onclick={openAdd}>
+          {nb.garderobe.addPlagg}
+        </Button>
+      </div>
+      <WardrobeGrid plagg={visiblePlagg} onEdit={openEdit} />
     </div>
-    <WardrobeGrid plagg={visiblePlagg} onEdit={openEdit} />
-  </div>
-{/if}
+  {/if}
 
-<!--
-  formMode is plumbed here for Plan 03-03, which will render PlaggForm gated by
-  `{#if formMode !== 'closed'}` and wire save/cancel/delete back to wardrobeStore.
-  The empty block below reactively reads formMode so Svelte/TS/ESLint recognise it
-  as "used" without rendering anything, letting Plan 03-03 replace this stub cleanly.
--->
-{#if formMode !== 'closed'}{/if}
+  {#if formMode !== 'closed'}
+    <PlaggForm
+      mode={formMode === 'add' ? 'add' : 'edit'}
+      plaggId={typeof formMode === 'object' ? formMode.edit : undefined}
+      onClose={closeForm}
+    />
+  {/if}
+</div>
 
 <style>
+  .wardrobe-view {
+    /* position: relative so PlaggForm's position: absolute backdrop anchors here
+       (not to the <html> viewport). Keeps the modal inside .app-viewport on desktop
+       AND inside the fullscreen .screen on mobile. */
+    position: relative;
+    width: 100%;
+  }
   .view {
     display: flex;
     flex-direction: column;

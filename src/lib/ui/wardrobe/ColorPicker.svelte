@@ -141,7 +141,7 @@
     onpointercancel={onPlaneUp}
     onkeydown={onPlaneKey}
     role="slider"
-    aria-label="Fargetone og lyshet"
+    aria-label={nb.picker.planeAriaLabel}
     aria-valuemin={0}
     aria-valuemax={360}
     aria-valuenow={Math.round(value.h)}

@@ -49,6 +49,7 @@ export const nb = {
   picker: {
     saturation: 'Metning',
     hex: 'HEX',
+    planeAriaLabel: 'Fargetone og lyshet',
   },
   antrekk: {
     placeholder: 'Antrekk kommer i neste fase.',
