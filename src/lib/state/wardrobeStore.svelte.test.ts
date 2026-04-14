@@ -2,6 +2,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { flushSync } from 'svelte';
 import { wardrobeStore } from './wardrobeStore.svelte';
+import { suggestedOutfits } from './selectors.svelte';
+import { generateOutfits, type Plagg } from '$lib/domain/outfit';
 import { KEY_MAIN } from '$lib/data';
 
 let storageMap: Map<string, string>;
@@ -263,5 +265,74 @@ describe('save error surfacing', () => {
     flushSync();
     vi.advanceTimersByTime(300);
     expect(wardrobeStore.lastError).toBeNull();
+  });
+});
+
+describe('suggestedOutfits — $derived wrapping generateOutfits', () => {
+  it('returns [] for empty wardrobe (matches generator contract)', () => {
+    expect(suggestedOutfits.current).toEqual([]);
+  });
+
+  it('returns [] when wardrobe has no shoes (generator empty-category guard)', () => {
+    wardrobeStore.addPlagg({ navn: 'Top', kategori: 'overdel', hsl: { h: 0, s: 0, l: 50 } });
+    wardrobeStore.addPlagg({ navn: 'Bot', kategori: 'underdel', hsl: { h: 0, s: 0, l: 50 } });
+    flushSync();
+    expect(suggestedOutfits.current).toEqual([]);
+  });
+
+  it('re-derives when a plagg is added', () => {
+    expect(suggestedOutfits.current.length).toBe(0);
+    wardrobeStore.addPlagg({ navn: 'Top', kategori: 'overdel', hsl: { h: 0, s: 0, l: 96 } });
+    wardrobeStore.addPlagg({ navn: 'Bot', kategori: 'underdel', hsl: { h: 0, s: 0, l: 8 } });
+    wardrobeStore.addPlagg({ navn: 'Sko', kategori: 'sko', hsl: { h: 0, s: 0, l: 95 } });
+    flushSync();
+    expect(suggestedOutfits.current.length).toBeGreaterThan(0);
+    // Must match what generateOutfits would produce on the same wardrobe
+    const direct = generateOutfits(wardrobeStore.plagg as Plagg[]);
+    expect(suggestedOutfits.current).toEqual(direct);
+  });
+
+  it('re-derives when a plagg is updated', () => {
+    wardrobeStore.addPlagg({ navn: 'Top', kategori: 'overdel', hsl: { h: 0, s: 0, l: 50 } });
+    wardrobeStore.addPlagg({ navn: 'Bot', kategori: 'underdel', hsl: { h: 0, s: 0, l: 50 } });
+    wardrobeStore.addPlagg({ navn: 'Sko', kategori: 'sko', hsl: { h: 0, s: 0, l: 50 } });
+    flushSync();
+    const botId = wardrobeStore.plagg.find((p) => p.kategori === 'underdel')!.id;
+    wardrobeStore.updatePlagg(botId, { hsl: { h: 180, s: 80, l: 50 } });
+    flushSync();
+    // The bot plagg inside the top outfit must carry the new hsl
+    const topOutfit = suggestedOutfits.current[0];
+    expect(topOutfit).toBeDefined();
+    const botInOutfit = topOutfit!.plagg.find((p) => p.kategori === 'underdel');
+    expect(botInOutfit?.hsl).toEqual({ h: 180, s: 80, l: 50 });
+  });
+
+  it('re-derives when a plagg is deleted', () => {
+    wardrobeStore.addPlagg({ navn: 'Top', kategori: 'overdel', hsl: { h: 0, s: 0, l: 50 } });
+    wardrobeStore.addPlagg({ navn: 'Bot', kategori: 'underdel', hsl: { h: 0, s: 0, l: 50 } });
+    wardrobeStore.addPlagg({ navn: 'Sko1', kategori: 'sko', hsl: { h: 0, s: 0, l: 50 } });
+    wardrobeStore.addPlagg({ navn: 'Sko2', kategori: 'sko', hsl: { h: 100, s: 50, l: 50 } });
+    flushSync();
+    const sko1Id = wardrobeStore.plagg.find((p) => p.navn === 'Sko1')!.id;
+    wardrobeStore.deletePlagg(sko1Id);
+    flushSync();
+    // Only Sko2 remains — every outfit's shoe must be Sko2 now
+    expect(suggestedOutfits.current.length).toBeGreaterThan(0);
+    for (const outfit of suggestedOutfits.current) {
+      const shoe = outfit.plagg.find((p) => p.kategori === 'sko');
+      expect(shoe?.navn).toBe('Sko2');
+    }
+  });
+
+  it('returns no more than 12 outfits (inherits MAX_OUTFITS from generator)', () => {
+    // Create 5 tops × 5 bots × 2 shoes = 25 candidate pairs, capped at 12
+    for (let i = 0; i < 5; i++) {
+      wardrobeStore.addPlagg({ navn: `T${i}`, kategori: 'overdel', hsl: { h: i * 60, s: 50, l: 50 } });
+      wardrobeStore.addPlagg({ navn: `B${i}`, kategori: 'underdel', hsl: { h: i * 60 + 30, s: 50, l: 50 } });
+    }
+    wardrobeStore.addPlagg({ navn: 'S1', kategori: 'sko', hsl: { h: 0, s: 0, l: 20 } });
+    wardrobeStore.addPlagg({ navn: 'S2', kategori: 'sko', hsl: { h: 0, s: 0, l: 95 } });
+    flushSync();
+    expect(suggestedOutfits.current.length).toBeLessThanOrEqual(12);
   });
 });
