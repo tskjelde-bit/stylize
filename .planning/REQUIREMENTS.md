@@ -24,7 +24,7 @@
 - [ ] **FARGE-05**: Motor beregner antrekk-score (0–100) som gjennomsnitt av alle fargepar-scores i antrekket
 - [ ] **FARGE-06**: Motor legger til 60-30-10-bonus basert på kategori-vektede proporsjoner (underdel dominant, overdel sekundær, sko accent); bruker OKLCH L for visuell vekt
 - [ ] **FARGE-07**: Nær-svart (L≤10%) og nær-hvit (L≥95%) behandles som nøytral uavhengig av numerisk hue
-- [ ] **FARGE-08**: Motor er ren TypeScript uten framework-avhengighet; alle regler dekket av Vitest unit-tester inkludert seam-crossing-fixtures
+- [x] **FARGE-08**: Motor er ren TypeScript uten framework-avhengighet; alle regler dekket av Vitest unit-tester inkludert seam-crossing-fixtures
 
 ### Antrekk
 
@@ -103,7 +103,7 @@
 | FARGE-05 | Phase 1 | Pending |
 | FARGE-06 | Phase 1 | Pending |
 | FARGE-07 | Phase 1 | Pending |
-| FARGE-08 | Phase 1 | Pending |
+| FARGE-08 | Phase 1 | Complete |
 | ANTR-01 | Phase 1 | Pending |
 | ANTR-02 | Phase 1 | Pending |
 | ANTR-03 | Phase 1 | Pending |
