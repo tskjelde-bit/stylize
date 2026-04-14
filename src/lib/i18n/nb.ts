@@ -52,7 +52,27 @@ export const nb = {
     planeAriaLabel: 'Fargetone og lyshet',
   },
   antrekk: {
-    placeholder: 'Antrekk kommer i neste fase.',
+    placeholder: 'Antrekk kommer i neste fase.', // retained; 04-03 deletes
+    regler: {
+      komplementer: 'Komplementær',
+      triadisk: 'Triadisk',
+      'split-komplementer': 'Split-komplementær',
+      analog: 'Analog',
+      monokromatisk: 'Monokrom',
+      noytral: 'Nøytral',
+      dissonans: 'Dissonans',
+    },
+    emptyForCategory: {
+      overdel: 'Legg til minst ett plagg i OVERDEL for å generere antrekk',
+      underdel: 'Legg til minst ett plagg i UNDERDEL for å generere antrekk',
+      sko: 'Legg til minst ett plagg i SKO for å generere antrekk',
+    },
+    score: {
+      label: 'Score',
+    },
+    hjul: {
+      ariaLabel: 'Fargehjul som viser harmoni-akkorder',
+    },
   },
   feil: {
     generic: 'Noe gikk galt. Prøv igjen.',
