@@ -2,6 +2,7 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import svelte from 'eslint-plugin-svelte';
 import svelteParser from 'svelte-eslint-parser';
+import globals from 'globals';
 
 /** @type {import('eslint').Linter.Config[]} */
 export default [
@@ -18,6 +19,9 @@ export default [
       parserOptions: {
         parser: tseslint.parser,
         extraFileExtensions: ['.svelte'],
+      },
+      globals: {
+        ...globals.browser,
       },
     },
   },
