@@ -23,13 +23,8 @@
    *   - hardcoded Norwegian in aria-label (route through nb.*)
    */
   import type { Outfit } from '$lib/domain/outfit';
+  import { nb } from '$lib/i18n';
   import { CHORD_DASH, CHORD_STROKE, PAIR_INDICES, plaggToPoint } from './wheel';
-
-  // TODO(04-01): replace with `nb.antrekk.hjul.ariaLabel` once Plan 04-01
-  // extends the dictionary. Plan 04-02 runs in the same wave as 04-01, so if
-  // 04-01 lands first this constant becomes redundant; if 04-02 lands first,
-  // hardcoding keeps us type-safe against the current `nb` shape.
-  const WHEEL_ARIA_LABEL = 'Fargehjul som viser harmoni-akkorder';
 
   interface Props {
     outfit: Outfit;
@@ -118,7 +113,7 @@
   width={size}
   height={size}
   role="img"
-  aria-label={WHEEL_ARIA_LABEL}
+  aria-label={nb.antrekk.hjul.ariaLabel}
   class="wheel"
 >
   {#if bitmapUrl}
