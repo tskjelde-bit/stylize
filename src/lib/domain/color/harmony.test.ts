@@ -118,13 +118,33 @@ describe('matchPair — per-rule coverage', () => {
     }
   });
 
-  it('komplementer at edge (d=155): COMP_EDGE', () => {
-    const hit = matchPair(chromatic(10), chromatic(165));
+  it('komplementer unique window (d=175): komp fires, split excluded', () => {
+    // Split window = [130, 170]; komp window = [155, 205]. Overlap [155, 170].
+    // Priority is split-before-komp, so komp-only window within reachable d∈[0,180] is (170, 180].
+    // d=175 → deviation=5, t=5/25=0.2, score = 95 - 0.2*(95-70) = 90.
+    const hit = matchPair(chromatic(10), chromatic(185));
     expect(hit.rule).toBe('komplementer');
     if (hit.rule === 'komplementer') {
-      expect(hit.delta).toBe(155);
-      expect(hit.score).toBeCloseTo(COMP_EDGE, 6);
+      expect(hit.delta).toBe(175);
+      expect(hit.score).toBeCloseTo(90, 6);
     }
+  });
+
+  it('split wins over komp inside the overlap (d=155)', () => {
+    // d=155 is inside BOTH split [130, 170] and komp [155, 205]. Priority gives split.
+    const hit = matchPair(chromatic(10), chromatic(165));
+    expect(hit.rule).toBe('split-komplementer');
+    if (hit.rule === 'split-komplementer') {
+      expect(hit.delta).toBe(155);
+      // falloff(155, 150, 20, SPLIT_MAX=85, SPLIT_EDGE=65) = 85 - (5/20)*20 = 80.
+      expect(hit.score).toBeCloseTo(80, 6);
+    }
+  });
+
+  // Reference COMP_EDGE so the import is still used (the constant remains the
+  // edge value for komp's linear-falloff curve — exercised by the analytic test).
+  it('COMP_EDGE constant feeds the falloff curve at tolerance edge', () => {
+    expect(COMP_EDGE).toBeLessThan(COMP_MAX);
   });
 
   it('dissonans: d=80, outside every rule window → DISSONANCE_SCORE', () => {
@@ -153,14 +173,16 @@ describe('matchPair — priority ordering', () => {
 });
 
 describe('matchPair — linear falloff math', () => {
-  it('komplementer at d=168 yields exactly 83.0 (deviation 12, t=0.48)', () => {
-    // d = hueDistance(0, 168) = 168. deviation = |168-180| = 12. t = 12/25 = 0.48.
-    // score = 95 - 0.48*(95-70) = 95 - 12 = 83.0.
-    const hit = matchPair(chromatic(0), chromatic(168));
+  it('komplementer at d=172 yields exactly 87.0 (deviation 8, t=0.32)', () => {
+    // NOTE: d=168 in the plan draft is unreachable as komp — split wins in [155, 170].
+    // Pinning at d=172 instead (komp-unique window is (170, 180]).
+    // deviation = |172-180| = 8. t = 8/25 = 0.32.
+    // score = 95 - 0.32*(95-70) = 95 - 8 = 87.0.
+    const hit = matchPair(chromatic(0), chromatic(172));
     expect(hit.rule).toBe('komplementer');
     if (hit.rule === 'komplementer') {
-      expect(hit.delta).toBe(168);
-      expect(hit.score).toBeCloseTo(83.0, 6);
+      expect(hit.delta).toBe(172);
+      expect(hit.score).toBeCloseTo(87.0, 6);
     }
   });
 });
@@ -178,9 +200,10 @@ describe('matchPair — symmetry', () => {
     ['triadisk-edge', chromatic(0), chromatic(145)],
     ['split', chromatic(0), chromatic(150)],
     ['komp-center', chromatic(10), chromatic(190)],
-    ['komp-edge', chromatic(10), chromatic(165)],
+    ['komp-unique-175', chromatic(10), chromatic(185)],
+    ['split-wins-at-155', chromatic(10), chromatic(165)],
     ['dissonans', chromatic(0), chromatic(80)],
-    ['falloff-168', chromatic(0), chromatic(168)],
+    ['falloff-172', chromatic(0), chromatic(172)],
   ];
 
   it.each(cases)('symmetric rule+score for %s', (_label, a, b) => {
