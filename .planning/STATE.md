@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-last_updated: "2026-04-14T03:47:53.346Z"
+status: phase-complete
+last_updated: "2026-04-14T03:55:59.460Z"
 progress:
   total_phases: 1
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 4
-  completed_plans: 3
+  completed_plans: 4
 ---
 
 # Project State
@@ -22,35 +22,36 @@ See: .planning/PROJECT.md (updated 2026-04-14)
 
 ## Current Position
 
-Phase: 1 of 4 (Fargemotor)
-Current Plan: 4 of 4
+Phase: 1 of 4 (Fargemotor) — COMPLETE
+Current Plan: 4 of 4 — COMPLETE
 Total Plans in Phase: 4
-Status: In progress
-Last activity: 2026-04-14 — 01-03 harmony matcher + scoreOutfit complete (matchPair 7-rule priority, scoreOutfit w/ OKLCH L via culori/fn, proportionBonus; 112 tests green; FARGE-03/04/05/06 done)
+Status: Phase 1 complete — ready for Phase 2 (tilstandslag)
+Last activity: 2026-04-14 — 01-04 generator + demo complete (generateOutfits Cartesian w/ argmax-shoe, 127/127 tests green, npm run demo exits 0 printing 12 ranked outfits; ANTR-01/02/03 done; FARGE-08 verified)
 
-Progress: [████████░░] 75%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 5m
-- Total execution time: 15m
+- Total plans completed: 4
+- Average duration: 4.5m
+- Total execution time: 18m
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-fargemotor | 3 | 15m | 5m |
+| 01-fargemotor | 4 | 18m | 4.5m |
 
 **Recent Trend:**
-- Last 5 plans: 01-fargemotor P01 (6m), 01-fargemotor P02 (3m), 01-fargemotor P03 (6m)
-- Trend: steady (P03 matched P01's duration because of larger code surface + two deviation fixes; pipeline remained green throughout)
+- Last 5 plans: 01-fargemotor P01 (6m), 01-fargemotor P02 (3m), 01-fargemotor P03 (6m), 01-fargemotor P04 (3m)
+- Trend: steady — Phase 1 closed in 18 minutes total with one auto-fixed deviation per plan average; full suite 127 tests green, demo exits 0
 
 *Updated after each plan completion*
 | Phase 01-fargemotor P01 | 6m | 3 tasks | 22 files |
 | Phase 01-fargemotor P02 | 3m | 3 tasks | 7 files |
 | Phase 01-fargemotor P03 | 6m | 2 tasks | 7 files |
+| Phase 01-fargemotor P04 | 3m | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -76,6 +77,10 @@ Recent decisions affecting current work:
 - [Phase 01-fargemotor P03]: ANALOG_CENTER/TOLERANCE derived in harmony.ts from ANALOG_RANGE.{min,max} (no new tunables — keeps constants.ts the single edit point)
 - [Phase 01-fargemotor P03]: culori/fn requires useMode(modeHsl)+useMode(modeOklch) registration at module top; @types/culori added as dev dep (svelte-check couldn't resolve culori/fn types)
 - [Phase 01-fargemotor P03]: OKLCH L (not HSL L) drives proportionBonus — Pitfall 2 regression pinned by yellow-top vs blue-top outfit test
+- [Phase 01-fargemotor P04]: MAX_OUTFITS=12 (spec range 10..12) — returning 12 gives Phase 4 UI flexibility to trim; logic-level cap, not rendering-level
+- [Phase 01-fargemotor P04]: Strict-greater auto-shoe update (argmax) — ties keep first shoe in category order (stable-argmax convention, no hidden randomness)
+- [Phase 01-fargemotor P04]: newestCreatedAt = max(top, bot, sho) — surfaces newly-added plagg immediately; closes RESEARCH Open Question 3
+- [Phase 01-fargemotor P04]: Fixture-diversity smoke uses a purpose-built chromatic wardrobe — fixtureWardrobe's neutral dominance (top-12 all-noytral @ score 100) is correct engine behaviour, not a generator bug; Phase 4 tuning can lower NEUTRAL_BOTH_SCORE or MAX_BONUS to re-balance
 
 ### Pending Todos
 
@@ -90,5 +95,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-04-14
-Stopped at: Completed 01-03-PLAN.md (harmony matcher + scoreOutfit w/ OKLCH L — 112 tests green) — ready for 01-04
-Resume file: .planning/phases/01-fargemotor/01-04-PLAN.md
+Stopped at: Completed 01-04-PLAN.md — Phase 1 closed. npm run demo prints 12 ranked outfits in ~366 ms; 127/127 tests green; FARGE-08 guard intact. Ready for Phase 2 (tilstandslag).
+Resume file: .planning/phases/02-tilstandslag/ (not yet planned)

@@ -12,7 +12,7 @@ Klesmodell leveres i fire faser som følger avhengighetsgrafen fra kjernen og ut
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Fargemotor** - Ren TypeScript HSL-harmoni-engine og antrekk-generator med full testdekning, null UI
+- [x] **Phase 1: Fargemotor** - Ren TypeScript HSL-harmoni-engine og antrekk-generator med full testdekning, null UI
 - [ ] **Phase 2: Data & Tilstand** - Versjonert localStorage-adapter og reaktiv Svelte-store med avledede selectors
 - [ ] **Phase 3: Garderobe** - Editorial app-shell med iPhone-device-frame, norsk UI og komplett plagg-CRUD inkl. HSL color picker
 - [ ] **Phase 4: Antrekk, Fargehjul & Polish** - Rangert antrekk-liste, harmoni-breakdown, SVG-fargehjul, 60-30-10-bar og mobil-polish
@@ -30,10 +30,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. Nær-svart (L≤10%) og nær-hvit (L≥95%) behandles som nøytral uavhengig av numerisk hue; multi-bånds-klassifikator fanger opp beige/navy/charcoal som nøytrale
   5. Hele motoren er dekket av Vitest unit-tester uten framework-avhengighet; testene kjører grønt i CI
 **Plans**: 4 plans
-  - [ ] 01-01-PLAN.md — Scaffold (Vite + Svelte 5 + TS + Tailwind v4 + Vitest + culori) + constants + types + fixtures
-  - [ ] 01-02-PLAN.md — Pure math modules (hue seam-safe, multi-band neutral classifier, phantom-hue normalize)
-  - [ ] 01-03-PLAN.md — Harmony rule matcher (priority-ordered) + outfit scorer with OKLCH-backed 60-30-10 bonus
-  - [ ] 01-04-PLAN.md — Outfit generator (Cartesian + auto-best-shoe + top-12 ranking) + npm run demo
+  - [x] 01-01-PLAN.md — Scaffold (Vite + Svelte 5 + TS + Tailwind v4 + Vitest + culori) + constants + types + fixtures
+  - [x] 01-02-PLAN.md — Pure math modules (hue seam-safe, multi-band neutral classifier, phantom-hue normalize)
+  - [x] 01-03-PLAN.md — Harmony rule matcher (priority-ordered) + outfit scorer with OKLCH-backed 60-30-10 bonus
+  - [x] 01-04-PLAN.md — Outfit generator (Cartesian + auto-best-shoe + top-12 ranking) + npm run demo
 
 ### Phase 2: Data & Tilstand
 **Goal**: Et versjonert, krasj-sikkert persistens-lag og en reaktiv tilstands-store som løser hele garderobe-datamodellen, slik at UI-en i senere faser aldri trenger å snakke direkte med storage eller domenefunksjoner.

@@ -28,9 +28,9 @@
 
 ### Antrekk
 
-- [ ] **ANTR-01**: Generator produserer alle kombinasjoner av overdel × underdel
-- [ ] **ANTR-02**: For hver overdel+underdel-kombo velger generatoren automatisk skoen som gir høyest totalscore
-- [ ] **ANTR-03**: Generator returnerer topp 10–12 rangert etter score; tiebreak på `createdAt` descending
+- [x] **ANTR-01**: Generator produserer alle kombinasjoner av overdel × underdel
+- [x] **ANTR-02**: For hver overdel+underdel-kombo velger generatoren automatisk skoen som gir høyest totalscore
+- [x] **ANTR-03**: Generator returnerer topp 10–12 rangert etter score; tiebreak på `createdAt` descending
 - [ ] **ANTR-04**: Antrekk-kort viser de tre plaggene, total-score (tydelig), og harmoni-breakdown per fargepar (hvilken regel, hvilken par-score) på norsk
 - [ ] **ANTR-05**: Antrekk-kort viser 60-30-10 proporsjonal bar fargelagt med plaggenes faktiske farger
 - [ ] **ANTR-06**: Bruker kan velge et antrekk fra listen for å vise det i fargehjulet
@@ -104,9 +104,9 @@
 | FARGE-06 | Phase 1 | Complete |
 | FARGE-07 | Phase 1 | Complete |
 | FARGE-08 | Phase 1 | Complete |
-| ANTR-01 | Phase 1 | Pending |
-| ANTR-02 | Phase 1 | Pending |
-| ANTR-03 | Phase 1 | Pending |
+| ANTR-01 | Phase 1 | Complete |
+| ANTR-02 | Phase 1 | Complete |
+| ANTR-03 | Phase 1 | Complete |
 | ANTR-04 | Phase 4 | Pending |
 | ANTR-05 | Phase 4 | Pending |
 | ANTR-06 | Phase 4 | Pending |
