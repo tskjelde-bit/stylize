@@ -11,9 +11,9 @@
 - [ ] **GARD-02**: Bruker velger farge via HSL color picker (2D hue×lightness + saturation-slider + hex-input + live swatch); ikke native `<input type="color">`
 - [ ] **GARD-03**: Bruker kan redigere eksisterende plagg (navn, kategori, farge)
 - [ ] **GARD-04**: Bruker kan slette plagg
-- [ ] **GARD-05**: Garderobe vises som grid med fargeprikk + navn + kategori per plagg
-- [ ] **GARD-06**: Bruker kan filtrere garderobe på kategori (chip-basert)
-- [ ] **GARD-07**: Tom garderobe viser onboarding-hint ("Legg til ditt første plagg") med tydelig CTA
+- [x] **GARD-05**: Garderobe vises som grid med fargeprikk + navn + kategori per plagg
+- [x] **GARD-06**: Bruker kan filtrere garderobe på kategori (chip-basert)
+- [x] **GARD-07**: Tom garderobe viser onboarding-hint ("Legg til ditt første plagg") med tydelig CTA
 
 ### Fargemotor
 
@@ -120,9 +120,9 @@
 | GARD-02 | Phase 3 | Pending |
 | GARD-03 | Phase 3 | Pending |
 | GARD-04 | Phase 3 | Pending |
-| GARD-05 | Phase 3 | Pending |
-| GARD-06 | Phase 3 | Pending |
-| GARD-07 | Phase 3 | Pending |
+| GARD-05 | Phase 3 | Complete |
+| GARD-06 | Phase 3 | Complete |
+| GARD-07 | Phase 3 | Complete |
 | HJUL-01 | Phase 4 | Pending |
 | HJUL-02 | Phase 4 | Pending |
 | HJUL-03 | Phase 4 | Pending |

@@ -61,8 +61,8 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. Bruker kan redigere og slette eksisterende plagg; garderoben vises som grid med fargeprikk + navn + kategori og kan filtreres på kategori via chips
   5. Tom garderobe viser norsk onboarding-hint ("Legg til ditt første plagg") med tydelig CTA; alle UI-strenger leses fra sentralisert typet `nb.ts`-dictionary
 **Plans**: 4 plans
-  - [ ] 03-01-PLAN.md — Editorial foundation: design tokens + @fontsource variable fonts + nb.ts dictionary + DeviceFrame + StatusBar + Header + primitives
-  - [ ] 03-02-PLAN.md — Display garderobe: PlaggCard + WardrobeGrid + CategoryFilter + EmptyState + WardrobeView wired into App.svelte
+  - [x] 03-01-PLAN.md — Editorial foundation: design tokens + @fontsource variable fonts + nb.ts dictionary + DeviceFrame + StatusBar + Header + primitives
+  - [x] 03-02-PLAN.md — Display garderobe: PlaggCard + WardrobeGrid + CategoryFilter + EmptyState + WardrobeView wired into App.svelte
   - [ ] 03-03-PLAN.md — Mutation: custom HSL 2D ColorPicker + PlaggForm modal (add/edit/delete) inside .app-viewport
   - [ ] 03-04-PLAN.md — Component tests (PlaggCard, CategoryFilter, ColorPicker) + human editorial-aesthetic checkpoint
 
@@ -87,7 +87,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Fargemotor | 4/4 | Complete    | 2026-04-14 |
 | 2. Data & Tilstand | 3/3 | Complete    | 2026-04-14 |
-| 3. Garderobe | 0/4 | Not started | - |
+| 3. Garderobe | 2/4 | In Progress | - |
 | 4. Antrekk, Fargehjul & Polish | 0/TBD | Not started | - |
 
 ---

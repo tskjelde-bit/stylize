@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-04-14T12:21:06.609Z"
+last_updated: "2026-04-14T12:31:24.277Z"
 progress:
-  total_phases: 4
+  total_phases: 3
   completed_phases: 2
   total_plans: 11
-  completed_plans: 8
+  completed_plans: 9
 ---
 
 # Project State
@@ -23,19 +23,19 @@ See: .planning/PROJECT.md (updated 2026-04-14)
 ## Current Position
 
 Phase: 3 of 4 (Garderobe) — IN PROGRESS
-Current Plan: 2 of 4
+Current Plan: 3 of 4
 Total Plans in Phase: 4
-Status: Plan 03-01 complete — editorial foundation shipped (Tailwind v4 @theme tokens, Fraunces+Inter self-hosted with font-display:block override, typed `nb` i18n dictionary, iPhone 15 Pro DeviceFrame desktop / fullscreen mobile, realistic 9:41 StatusBar chrome, two-tab Header with $bindable active + bone indicator, primitives Button/Chip/Hairline ready). 174/174 tests green; svelte-check/build/lint/dev-boot all clean. Ready for Plan 03-02 (WardrobeView grid).
-Last activity: 2026-04-14 — 03-01 foundation landed in 2 atomic commits (7fc6856 Task 1 tokens+nb+shell, 7bcf5df Task 2 DeviceFrame+StatusBar+Header+primitives); one Rule 3 blocking fix (eslint browser globals for Svelte files); human visual verification deferred to 03-04 checkpoint per plan.
+Status: Plan 03-02 complete — display garderobe surface shipped (PlaggCard + WardrobeGrid + CategoryFilter + EmptyState + WardrobeView), wired into App.svelte's garderobe tab. Reactive read path `wardrobeStore.plagg → $derived visiblePlagg → WardrobeGrid → PlaggCard` established. formMode $state plumbed in WardrobeView for Plan 03-03 to render PlaggForm gated by `{#if formMode !== 'closed'}`. All gates green: svelte-check 0/0, lint 0, build OK, 174/174 tests pass. Requirements GARD-05, GARD-06, GARD-07 now observable. Ready for Plan 03-03 (PlaggForm + HSL ColorPicker mutation surface).
+Last activity: 2026-04-14 — 03-02 display surface landed in 2 atomic commits (20f7be4 Task 1 PlaggCard+Grid+Filter+Empty, 19ba5f4 Task 2 WardrobeView+App.svelte); two auto-fixes (Rule 3 blocking: Svelte 5 `state_referenced_locally` on `void formMode` → replaced with empty `{#if}` placeholder block; Rule 1 bug: missing standard `line-clamp` alongside `-webkit-line-clamp` in PlaggCard).
 
-Progress: [███████░░░] 73%
+Progress: [████████░░] 82%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
-- Average duration: 4.5m
-- Total execution time: 36m
+- Total plans completed: 9
+- Average duration: 4.3m
+- Total execution time: 39m
 
 **By Phase:**
 
@@ -43,11 +43,11 @@ Progress: [███████░░░] 73%
 |-------|-------|-------|----------|
 | 01-fargemotor | 4 | 18m | 4.5m |
 | 02-data-tilstand | 3 | 9m | 3.0m |
-| 03-garderobe | 1 | 9m | 9.0m |
+| 03-garderobe | 2 | 12m | 6.0m |
 
 **Recent Trend:**
-- Last 5 plans: 02-data-tilstand P01 (4m), 02-data-tilstand P02 (4m), 02-data-tilstand P03 (1m), 03-garderobe P01 (9m)
-- Trend: Plan 03-01 took longer (9m) because it's a foundation plan touching 13 files (tokens + fonts + i18n + shell + 3 primitives + eslint config). Single Rule 3 blocking fix (eslint browser globals); otherwise research-locked decisions made it one-shot.
+- Last 5 plans: 02-data-tilstand P02 (4m), 02-data-tilstand P03 (1m), 03-garderobe P01 (9m), 03-garderobe P02 (3m)
+- Trend: 03-02 (3m) was fast because Plan 03-01 pre-shipped every primitive + token + dictionary entry this plan needed — pure composition, no new deps, five new files that lean entirely on foundation work. Two auto-fixes (Rule 3 Svelte 5 `state_referenced_locally`; Rule 1 CSS `line-clamp` compat) resolved inline without scope creep.
 
 *Updated after each plan completion*
 | Phase 01-fargemotor P01 | 6m | 3 tasks | 22 files |
@@ -58,6 +58,7 @@ Progress: [███████░░░] 73%
 | Phase 02-data-tilstand P02 | 4m | 2 tasks | 4 files |
 | Phase 02-data-tilstand P03 | 1m | 3 tasks | 2 files |
 | Phase 03-garderobe P01 | 9m | 2 tasks | 13 files |
+| Phase 03-garderobe P02 | 3m | 2 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -111,6 +112,16 @@ Recent decisions affecting current work:
 - [Phase 03-garderobe P01]: Hover gated behind `@media (hover: hover)` on every interactive primitive — touch devices never stick on `:hover` state (Pitfall 12); Button/Chip/Header all comply
 - [Phase 03-garderobe P01]: StatusBar SVG icons hand-rolled inline (signal 4 bars, wifi 3 arcs, battery body+nub+fill) — zero dependency cost; `currentColor` inheritance from `.status-bar { color: var(--color-text) }`
 - [Phase 03-garderobe P01]: [Rule 3 - Blocking] eslint.config.js needed `globals: { ...globals.browser }` registered on `*.svelte` language options — DOM types (MouseEvent, Event) were flagged `no-undef` in prop signatures; `globals` package was transitively available, so no new devDep needed
+- [Phase 03-garderobe P02]: CategoryFilter is single-select with toggle-to-alle (NOT multi-select) — RESEARCH Pattern 6; clicking the active chip returns to 'alle', which is the semantic default; no separate "clear" button needed; matches editorial discipline (one primary decision at a time, not a faceted browse experience)
+- [Phase 03-garderobe P02]: Grid locked to 2 columns at 393px inner width — no responsive breakpoints inside the frame; the device frame is the only responsive layer; ≤640px mobile fullscreen is close enough to 393px that 2 cols still reads correctly (editorial single-width discipline)
+- [Phase 03-garderobe P02]: PlaggCard transparent background + no card chrome + 1px hairline border on hero dot — Pitfall 16 hairline guarantees near-black plagg remain visible on off-black bg; dot + typography carry hierarchy alone (CONTEXT.md plagg-kort-stil)
+- [Phase 03-garderobe P02]: isEmpty gated on unfiltered `wardrobeStore.plagg.length === 0`, NOT on filtered `visiblePlagg.length` — GARD-07 semantics distinguish first-time-user onboarding-empty (CTA takeover) from filter-empty (grid+filter stay visible); a user filtering to 'sko' with no sko should NOT see the onboarding screen
+- [Phase 03-garderobe P02]: `formMode` $state lives in WardrobeView (not App.svelte) — Plan 03-03 renders PlaggForm as a sibling of WardrobeGrid inside this view; co-locating state with its consumer avoids re-authoring WardrobeView in 03-03
+- [Phase 03-garderobe P02]: Empty `{#if formMode !== 'closed'}{/if}` placeholder block — idiomatic way to keep a Svelte 5 $state reactively referenced (satisfies `state_referenced_locally` + `noUnusedLocals` + `@typescript-eslint/no-unused-vars`) without rendering anything; Plan 03-03 replaces the empty body with `<PlaggForm ... />`
+- [Phase 03-garderobe P02]: No EmptyState illustration — CONTEXT.md "tom-state onboarding-hint-illustrasjon (om noen)" resolved to NONE; typography alone (Fraunces 24px title + Inter 15px hint + bone CTA) is the hero, no graphic competing with the hero-dot plagg cards
+- [Phase 03-garderobe P02]: Toolbar stacked (filter row + CTA row) with hairline bottom border — Norwegian chip labels (YTTERPLAGG + TILBEHØR) + bone CTA would overflow 361px inner width side-by-side; vertical rhythm over horizontal cram
+- [Phase 03-garderobe P02]: [Rule 3 - Blocking] `void formMode` top-level read triggered Svelte 5 `state_referenced_locally` warning (captures initial value, not reactive cell); replaced with reactive empty-block placeholder pattern in template — satisfies Svelte + TS strict + ESLint simultaneously and sets a precedent for any future plan that needs to "own state now, render later"
+- [Phase 03-garderobe P02]: [Rule 1 - Bug] `-webkit-line-clamp: 2` without companion standard `line-clamp: 2` fired a Svelte CSS compatibility warning — fixed by adding the un-prefixed property; the un-prefixed `line-clamp` gained broad browser support in 2024
 
 ### Pending Todos
 
@@ -125,5 +136,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-04-14
-Stopped at: Completed 03-01-PLAN.md — editorial foundation shipped. Tailwind v4 @theme tokens (ink/bone/hairline/text + fonts + device-frame breakpoint), :root frame vars (iPhone 15 Pro geometry), @fontsource-variable/fraunces + inter self-hosted with font-display:block override, typed `nb` i18n dictionary covering all Wave-1/2 strings, DeviceFrame (desktop iPhone 15 Pro / mobile fullscreen) with realistic 9:41 StatusBar chrome (hand-rolled signal/wifi/battery SVG), two-tab Header (Garderobe | Antrekk) with $bindable active + bone indicator, three primitives (Button/Chip/Hairline) with hover gated behind `@media (hover: hover)`. Commits: 7fc6856 (Task 1), 7bcf5df (Task 2). All gates clean: npx svelte-check 0/0, npm run build OK, npm run lint 0, npm test 174/174, npm run dev boots clean, no vh units, no hardcoded Norwegian. Ready for Plan 03-02 (WardrobeView grid).
+Stopped at: Completed 03-02-PLAN.md — display garderobe surface shipped. Five new components under `src/lib/ui/wardrobe/`: PlaggCard (hero HSL dot with 1px hairline for near-black visibility, Inter navn + uppercase kategori label), WardrobeGrid (2-col at 393px inner width, list semantics), CategoryFilter ($bindable Kategori|'alle', single-select toggle-to-alle, flex-wrap for Norwegian labels), EmptyState (typography-only onboarding + bone CTA), WardrobeView (composition owning selectedKategori + formMode $state, $derived visiblePlagg + isEmpty, stacked toolbar). App.svelte renders <WardrobeView /> in the garderobe tab branch. formMode plumbed for Plan 03-03 to render PlaggForm inside WardrobeView gated by {#if formMode !== 'closed'}. Commits: 20f7be4 (Task 1 four display components), 19ba5f4 (Task 2 WardrobeView + App.svelte wiring). Two auto-fixes: Rule 3 blocking `void formMode` → reactive empty-block placeholder; Rule 1 CSS `line-clamp` compat. All gates clean: svelte-check 0/0, lint 0, build OK, 174/174 tests pass, no vh units, no hardcoded Norwegian. Requirements GARD-05, GARD-06, GARD-07 observable. Ready for Plan 03-03 (PlaggForm + custom HSL 2D ColorPicker mutation surface).
 Resume file: None
