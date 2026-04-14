@@ -45,7 +45,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Korrupt JSON ved load logges og gjenopprettes automatisk til tom state; appen booter fortsatt
   4. Reaktiv wardrobe-store (Svelte 5 runes) eksponerer plagg-CRUD-actions og en memoized `suggestedOutfits`-selector som re-deriverer ved plagg-endring; kun råplagg persisteres, antrekk-scores beregnes per sesjon
   5. Store-til-storage-wiring (load på boot, debounced save ved endring) fungerer end-to-end i en smoke-test
-**Plans**: TBD
+**Plans**: 3 plans
+  - [ ] 02-01-PLAN.md — Pure data layer: versioned envelope + atomic two-key write + corrupt-recovery + quota handling (TDD)
+  - [ ] 02-02-PLAN.md — Svelte 5 runes store: wardrobeStore CRUD + debounced save + suggestedOutfits $derived selector
+  - [ ] 02-03-PLAN.md — main.ts wiring + end-to-end PERS-01..05 round-trip smoke + human dev-boot check
 
 ### Phase 3: Garderobe
 **Goal**: Editorial mørk app-shell med iPhone-device-frame på desktop og fullskjerm på mobil, norsk UI via sentralisert dictionary, og en komplett garderobe-flate hvor brukeren kan legge til, redigere, slette og filtrere plagg med en custom HSL color picker.
@@ -79,7 +82,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Fargemotor | 0/4 | Complete    | 2026-04-14 |
-| 2. Data & Tilstand | 0/TBD | Not started | - |
+| 2. Data & Tilstand | 0/3 | Not started | - |
 | 3. Garderobe | 0/TBD | Not started | - |
 | 4. Antrekk, Fargehjul & Polish | 0/TBD | Not started | - |
 
