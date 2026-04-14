@@ -13,7 +13,7 @@ Klesmodell leveres i fire faser som følger avhengighetsgrafen fra kjernen og ut
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Fargemotor** - Ren TypeScript HSL-harmoni-engine og antrekk-generator med full testdekning, null UI
-- [ ] **Phase 2: Data & Tilstand** - Versjonert localStorage-adapter og reaktiv Svelte-store med avledede selectors
+- [x] **Phase 2: Data & Tilstand** - Versjonert localStorage-adapter og reaktiv Svelte-store med avledede selectors
 - [ ] **Phase 3: Garderobe** - Editorial app-shell med iPhone-device-frame, norsk UI og komplett plagg-CRUD inkl. HSL color picker
 - [ ] **Phase 4: Antrekk, Fargehjul & Polish** - Rangert antrekk-liste, harmoni-breakdown, SVG-fargehjul, 60-30-10-bar og mobil-polish
 
@@ -46,9 +46,9 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. Reaktiv wardrobe-store (Svelte 5 runes) eksponerer plagg-CRUD-actions og en memoized `suggestedOutfits`-selector som re-deriverer ved plagg-endring; kun råplagg persisteres, antrekk-scores beregnes per sesjon
   5. Store-til-storage-wiring (load på boot, debounced save ved endring) fungerer end-to-end i en smoke-test
 **Plans**: 3 plans
-  - [ ] 02-01-PLAN.md — Pure data layer: versioned envelope + atomic two-key write + corrupt-recovery + quota handling (TDD)
-  - [ ] 02-02-PLAN.md — Svelte 5 runes store: wardrobeStore CRUD + debounced save + suggestedOutfits $derived selector
-  - [ ] 02-03-PLAN.md — main.ts wiring + end-to-end PERS-01..05 round-trip smoke + human dev-boot check
+  - [x] 02-01-PLAN.md — Pure data layer: versioned envelope + atomic two-key write + corrupt-recovery + quota handling (TDD)
+  - [x] 02-02-PLAN.md — Svelte 5 runes store: wardrobeStore CRUD + debounced save + suggestedOutfits $derived selector
+  - [x] 02-03-PLAN.md — main.ts wiring + end-to-end PERS-01..05 round-trip smoke + human dev-boot check
 
 ### Phase 3: Garderobe
 **Goal**: Editorial mørk app-shell med iPhone-device-frame på desktop og fullskjerm på mobil, norsk UI via sentralisert dictionary, og en komplett garderobe-flate hvor brukeren kan legge til, redigere, slette og filtrere plagg med en custom HSL color picker.
@@ -82,7 +82,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Fargemotor | 4/4 | Complete    | 2026-04-14 |
-| 2. Data & Tilstand | 2/3 | In Progress | - |
+| 2. Data & Tilstand | 3/3 | Complete | 2026-04-14 |
 | 3. Garderobe | 0/TBD | Not started | - |
 | 4. Antrekk, Fargehjul & Polish | 0/TBD | Not started | - |
 

@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in-progress
-last_updated: "2026-04-14T06:26:06Z"
+last_updated: "2026-04-14T10:05:16.998Z"
 progress:
   total_phases: 4
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 15
-  completed_plans: 6
+  completed_plans: 7
 ---
 
 # Project State
@@ -22,31 +22,31 @@ See: .planning/PROJECT.md (updated 2026-04-14)
 
 ## Current Position
 
-Phase: 2 of 4 (Data & Tilstand)
-Current Plan: 3 of 3
+Phase: 2 of 4 (Data & Tilstand) — COMPLETE; ready for Phase 3
+Current Plan: 3 of 3 (Phase 2 closed)
 Total Plans in Phase: 3
-Status: Phase 2 in progress — Plans 02-01 + 02-02 complete (data layer + wardrobeStore), ready for Plan 02-03 (main.ts wiring / App mount)
-Last activity: 2026-04-14 — 02-02 wardrobeStore complete (Svelte 5 runes singleton; CRUD + debounced persist + suggestedOutfits $derived; 170/170 tests green; PERS-02/03/05 satisfied)
+Status: Phase 2 complete — all 3 plans landed (data layer + wardrobeStore + main.ts wiring + e2e smoke). 174/174 tests green. Ready for verifier + Phase 3 (Garderobe).
+Last activity: 2026-04-14 — 02-03 boot wiring complete (main.ts hydrates wardrobeStore.initialize() before mount; tests/e2e-persistence.svelte.test.ts adds 4 cross-layer scenarios proving PERS-01..05 round-trip; human dev-boot checkpoint passed at http://localhost:5173 with clean console)
 
-Progress: [████░░░░░░] 40%
+Progress: [██████░░░░] 47%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
-- Average duration: 4.3m
-- Total execution time: 26m
+- Total plans completed: 7
+- Average duration: 3.9m
+- Total execution time: 27m
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-fargemotor | 4 | 18m | 4.5m |
-| 02-data-tilstand | 2 | 8m | 4.0m |
+| 02-data-tilstand | 3 | 9m | 3.0m |
 
 **Recent Trend:**
-- Last 5 plans: 01-fargemotor P03 (6m), 01-fargemotor P04 (3m), 02-data-tilstand P01 (4m), 02-data-tilstand P02 (4m)
-- Trend: steady — Plan 02-02 landed in 4 minutes with 23 new tests, 3 auto-fixed deviations (2 Rule 3 blocking: missing jsdom + unreliable module-scope $effect; 1 Rule 2 missing critical: _resetForTest hook for singleton state)
+- Last 5 plans: 01-fargemotor P04 (3m), 02-data-tilstand P01 (4m), 02-data-tilstand P02 (4m), 02-data-tilstand P03 (1m)
+- Trend: accelerating — Plan 02-03 landed in just over a minute with 4 new tests and ZERO deviations; the locked research decisions in the plan made both tasks one-shot. Phase 2 closed in 9m total (well under 4m/plan average).
 
 *Updated after each plan completion*
 | Phase 01-fargemotor P01 | 6m | 3 tasks | 22 files |
@@ -55,6 +55,7 @@ Progress: [████░░░░░░] 40%
 | Phase 01-fargemotor P04 | 3m | 2 tasks | 4 files |
 | Phase 02-data-tilstand P01 | 4m | 2 tasks | 5 files |
 | Phase 02-data-tilstand P02 | 4m | 2 tasks | 4 files |
+| Phase 02-data-tilstand P03 | 1m | 3 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -95,6 +96,11 @@ Recent decisions affecting current work:
 - [Phase 02-data-tilstand P02]: `hydrated` flag gates `scheduleSave` — prevents pre-initialize save-of-empty from clobbering prior-session stored data
 - [Phase 02-data-tilstand P02]: `_resetForTest()` on `WardrobeStore` interface — required because `wardrobeStore` is a module singleton and the test suite needs to reset `hydrated=false` between scenarios (empty-storage / populated-storage / read-fail / quota-fail)
 - [Phase 02-data-tilstand P02]: Added `jsdom` devDep (Rule 3 blocking) — `// @vitest-environment jsdom` directive crashed worker with ERR_MODULE_NOT_FOUND until package installed
+- [Phase 02-data-tilstand P03]: main.ts hydrates SYNCHRONOUSLY before mount(App, ...) — explicit boot sequence (grep-able), no top-level await, no self-init-on-first-access; loadWardrobe is sync because localStorage is sync
+- [Phase 02-data-tilstand P03]: App.svelte deliberately untouched in Phase 2 — Phase 3 rewrites it entirely; the existing scaffold-template App.svelte mounts over the hydrated store with no consumers, proving initialize() doesn't crash boot
+- [Phase 02-data-tilstand P03]: e2e round-trip test re-uses the SAME in-memory storageMap across both initialize() calls — faithful to real browser behaviour (localStorage survives reload, JS heap doesn't); avoids mock-fidelity bugs from re-installing fresh mocks
+- [Phase 02-data-tilstand P03]: flushSync from 'svelte' (not Vitest tick) is the safe pattern before advanceTimersByTime() in fake-timer + rune tests — drains rune scheduler so debounce fires against final state
+- [Phase 02-data-tilstand P03]: Single human checkpoint per phase is the right cadence — `npm run dev` boot was the only thing automated tests can't cover (build !== runtime); all 4 PERS surfaces (round-trip, crash recovery, quota, corrupt JSON) were covered headlessly
 
 ### Pending Todos
 
@@ -109,5 +115,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-04-14
-Stopped at: Completed 02-02-PLAN.md — wardrobeStore + suggestedOutfits live. $lib/state exports wardrobeStore singleton (plagg/lastError/initialize/CRUD) and suggestedOutfits ($derived Outfit[]). 170/170 tests green; svelte-check 0 errors; eslint clean; FARGE-08 intact; layer boundaries verified (domain→nothing, data→nothing, state→{data,domain}). Ready for 02-03 (main.ts wiring).
-Resume file: .planning/phases/02-data-tilstand/02-03-PLAN.md
+Stopped at: Completed 02-03-PLAN.md — Phase 2 complete. main.ts hydrates wardrobeStore.initialize() before mount; tests/e2e-persistence.svelte.test.ts proves the full data + state + domain stack round-trips PERS-01..05 across 4 cross-layer scenarios. 174/174 tests green; svelte-check 0 errors; eslint clean; FARGE-08 intact; human dev-boot at http://localhost:5173 verified clean. Ready for /gsd:verify-work {Phase 2} + /gsd:plan-phase {Phase 3 — Garderobe}.
+Resume file: None (Phase 2 complete)
