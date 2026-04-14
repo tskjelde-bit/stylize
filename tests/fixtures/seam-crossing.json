@@ -1,0 +1,15 @@
+[
+  { "a": 5, "b": 355, "expected": 10, "label": "5 vs 355 — crosses 0 seam" },
+  { "a": 10, "b": 350, "expected": 20, "label": "10 vs 350 — crosses 0 seam" },
+  { "a": 179, "b": 181, "expected": 2, "label": "near-complement, avoids 178 shortcut trap" },
+  { "a": 0, "b": 180, "expected": 180, "label": "exact complement" },
+  { "a": 359, "b": 1, "expected": 2, "label": "1-deg apart across 0 seam" },
+  { "a": 90, "b": 90, "expected": 0, "label": "identical hues" },
+  { "a": 45, "b": 225, "expected": 180, "label": "exact complement off-seam" },
+  { "a": 0, "b": 359, "expected": 1, "label": "1-deg across 0 seam" },
+  { "a": 270, "b": 90, "expected": 180, "label": "exact complement, no seam crossing" },
+  { "a": 30, "b": 60, "expected": 30, "label": "30-deg apart, analogous range" },
+  { "a": 200, "b": 220, "expected": 20, "label": "off-seam analogous control" },
+  { "a": 120, "b": 240, "expected": 120, "label": "off-seam triadic control" },
+  { "a": 350, "b": 10, "expected": 20, "label": "20-deg across 0 seam" }
+]
