@@ -1,0 +1,147 @@
+# Requirements: Klesmodell
+
+**Defined:** 2026-04-14
+**Core Value:** Brukeren får objektivt godt harmonerende antrekksforslag fra sin egen garderobe, uten å stole på AI eller magefølelse — ren fargeteori, transparent score, tydelig forklaring.
+
+## v1 Requirements
+
+### Garderobe
+
+- [ ] **GARD-01**: Bruker kan legge til plagg med navn (tekst), kategori (overdel/underdel/sko/ytterplagg/tilbehør) og farge
+- [ ] **GARD-02**: Bruker velger farge via HSL color picker (2D hue×lightness + saturation-slider + hex-input + live swatch); ikke native `<input type="color">`
+- [ ] **GARD-03**: Bruker kan redigere eksisterende plagg (navn, kategori, farge)
+- [ ] **GARD-04**: Bruker kan slette plagg
+- [ ] **GARD-05**: Garderobe vises som grid med fargeprikk + navn + kategori per plagg
+- [ ] **GARD-06**: Bruker kan filtrere garderobe på kategori (chip-basert)
+- [ ] **GARD-07**: Tom garderobe viser onboarding-hint ("Legg til ditt første plagg") med tydelig CTA
+
+### Fargemotor
+
+- [ ] **FARGE-01**: Motor eksponerer ren `hueDistance(a, b)` som håndterer 0°/360°-seam korrekt (returnerer 0–180)
+- [ ] **FARGE-02**: Motor klassifiserer farger som nøytral (svart/hvit/grå/beige) basert på flerbånds-klassifikator — ikke bare saturation-terskel
+- [ ] **FARGE-03**: Motor matcher et fargepar mot harmoni-regler: komplementær (180°±25°), triadisk (120°±25°), split-komplementær (150°±20°), analog (30°±20°), monokromatisk (samme hue, ulik S/L), nøytral (én eller begge nøytrale)
+- [ ] **FARGE-04**: Motor beregner par-score per regel (høyest: komplementær/nøytral; lavest: dissonans); regelen som traff lagres som attribusjon
+- [ ] **FARGE-05**: Motor beregner antrekk-score (0–100) som gjennomsnitt av alle fargepar-scores i antrekket
+- [ ] **FARGE-06**: Motor legger til 60-30-10-bonus basert på kategori-vektede proporsjoner (underdel dominant, overdel sekundær, sko accent); bruker OKLCH L for visuell vekt
+- [ ] **FARGE-07**: Nær-svart (L≤10%) og nær-hvit (L≥95%) behandles som nøytral uavhengig av numerisk hue
+- [ ] **FARGE-08**: Motor er ren TypeScript uten framework-avhengighet; alle regler dekket av Vitest unit-tester inkludert seam-crossing-fixtures
+
+### Antrekk
+
+- [ ] **ANTR-01**: Generator produserer alle kombinasjoner av overdel × underdel
+- [ ] **ANTR-02**: For hver overdel+underdel-kombo velger generatoren automatisk skoen som gir høyest totalscore
+- [ ] **ANTR-03**: Generator returnerer topp 10–12 rangert etter score; tiebreak på `createdAt` descending
+- [ ] **ANTR-04**: Antrekk-kort viser de tre plaggene, total-score (tydelig), og harmoni-breakdown per fargepar (hvilken regel, hvilken par-score) på norsk
+- [ ] **ANTR-05**: Antrekk-kort viser 60-30-10 proporsjonal bar fargelagt med plaggenes faktiske farger
+- [ ] **ANTR-06**: Bruker kan velge et antrekk fra listen for å vise det i fargehjulet
+- [ ] **ANTR-07**: Når garderoben mangler plagg i kategori overdel/underdel/sko, vises spesifikk melding per manglende kategori (ikke kun generisk onboarding)
+
+### Fargehjul
+
+- [ ] **HJUL-01**: Interaktivt SVG-fargehjul viser hele hue-sirkelen (canvas-bitmap rendret én gang ved devicePixelRatio, brukt som `<image>` i SVG for å unngå Safari-banding)
+- [ ] **HJUL-02**: Hjulet plotter fargeprikker for plaggene i valgt antrekk, posisjonert på riktig hue og avstand fra sentrum basert på saturation
+- [ ] **HJUL-03**: Hjulet tegner linjer (chords) mellom fargeparene i antrekket, fargelagt/stylet etter hvilken harmoni-regel paret traff
+- [ ] **HJUL-04**: Hjulet oppdaterer reaktivt når valgt antrekk endres
+
+### Persistens
+
+- [ ] **PERS-01**: Plagg lagres til `window.localStorage` med versjonert schema fra dag én (schemaVersion-nøkkel)
+- [ ] **PERS-02**: All `setItem` er wrappet i try/catch; QuotaExceededError og Safari private-mode (quota=0) håndteres uten app-krasj og viser norsk feilmelding
+- [ ] **PERS-03**: Korrupt JSON ved load logges og gjenopprettes til tom state uten å krasje appen
+- [ ] **PERS-04**: Atomic write-pattern (to-nøkkel) beskytter mot korrupt state ved krasj midt i skriving
+- [ ] **PERS-05**: Kun råplagg persisteres; antrekk-scores beregnes per sesjon
+
+### UI / Presentasjon
+
+- [ ] **UI-01**: All UI-tekst er på norsk (nb-NO); strenger sentralisert i typet dictionary
+- [ ] **UI-02**: Mørkt editorial/magasin-tema: off-black bakgrunn (ikke ren #000), serif display + sans body, maks én accent-farge, typografi-først-estetikk
+- [ ] **UI-03**: Mobile-first-layout; ingen generiske SaaS-komponentbiblioteker (ingen shadcn/DaisyUI/Flowbite)
+- [ ] **UI-04**: CSS-basert iPhone-device-frame vises på desktop (≥641px); skjules på ekte mobil (≤640px) hvor appen fyller skjermen
+- [ ] **UI-05**: Appen inne i device-frame bruker `svh`/`%`/`rem` for høyde — ikke `vh` — og har ett enkelt scroll-kontekst (ingen doble scrollbars)
+- [ ] **UI-06**: Topp-navigasjon mellom to tabs: Garderobe | Antrekk
+- [ ] **UI-07**: Tap-targets ≥44×44px på mobil; `:hover`-effekter gated bak `@media (hover: hover)`
+
+## v2 Requirements
+
+### Utvidet antrekksgenerering
+
+- **ANTRV2-01**: Ytterplagg kan legges til et valgt antrekk (uten å inngå i auto-kombinering)
+- **ANTRV2-02**: Tilbehør kan legges til et valgt antrekk
+
+### Bruksforbedringer
+
+- **UXV2-01**: Favoritt/bokmerk på antrekk
+- **UXV2-02**: JSON-eksport/import av garderobe
+- **UXV2-03**: Angre-slett (toast + gjenopprett)
+- **UXV2-04**: Fritekst-notat per plagg
+- **UXV2-05**: Fargeblindhet-simulering-toggle (CSS-filter)
+- **UXV2-06**: Kryss-fane-synk via `storage`-event eller `BroadcastChannel`
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Innlogging / kontoer | Lokal-only app via localStorage — spec-vilje |
+| Bilder/ikoner på plagg | Ren fargefokus; bilder distraherer fra harmoni-visualisering — spec-vilje |
+| AI-baserte antrekksforslag | Deterministisk fargeteori er selve thesisen |
+| Ytterplagg/tilbehør i auto-kombinering (v1) | Holder kombo-kompleksitet håndterbar; v2-utvidelse |
+| Sky-synk / deling | Utenfor personlig bruk-scope |
+| Eksport av antrekk (bilde/PDF) | Ikke nødvendig for personlig bruk |
+| Sesong/vær-filtrering | Utenfor fargeteori-kjernen |
+| Native iOS/Android-app | Web-first; iPhone-frame gir device-følelse |
+| Backend / server | Client-side only — spec-vilje |
+| Egendefinerte kategorier | Bryter fixed-slot-kombinator-logikk; kan vurderes v2+ |
+
+## Traceability
+
+Fylles ut under roadmap-opprettelse.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| FARGE-01 | TBD | Pending |
+| FARGE-02 | TBD | Pending |
+| FARGE-03 | TBD | Pending |
+| FARGE-04 | TBD | Pending |
+| FARGE-05 | TBD | Pending |
+| FARGE-06 | TBD | Pending |
+| FARGE-07 | TBD | Pending |
+| FARGE-08 | TBD | Pending |
+| ANTR-01 | TBD | Pending |
+| ANTR-02 | TBD | Pending |
+| ANTR-03 | TBD | Pending |
+| ANTR-04 | TBD | Pending |
+| ANTR-05 | TBD | Pending |
+| ANTR-06 | TBD | Pending |
+| ANTR-07 | TBD | Pending |
+| PERS-01 | TBD | Pending |
+| PERS-02 | TBD | Pending |
+| PERS-03 | TBD | Pending |
+| PERS-04 | TBD | Pending |
+| PERS-05 | TBD | Pending |
+| GARD-01 | TBD | Pending |
+| GARD-02 | TBD | Pending |
+| GARD-03 | TBD | Pending |
+| GARD-04 | TBD | Pending |
+| GARD-05 | TBD | Pending |
+| GARD-06 | TBD | Pending |
+| GARD-07 | TBD | Pending |
+| HJUL-01 | TBD | Pending |
+| HJUL-02 | TBD | Pending |
+| HJUL-03 | TBD | Pending |
+| HJUL-04 | TBD | Pending |
+| UI-01 | TBD | Pending |
+| UI-02 | TBD | Pending |
+| UI-03 | TBD | Pending |
+| UI-04 | TBD | Pending |
+| UI-05 | TBD | Pending |
+| UI-06 | TBD | Pending |
+| UI-07 | TBD | Pending |
+
+**Coverage:**
+- v1 requirements: 38 total
+- Mapped to phases: 0 (pending roadmap)
+- Unmapped: 38 ⚠️
+
+---
+*Requirements defined: 2026-04-14*
+*Last updated: 2026-04-14 after initial definition*
