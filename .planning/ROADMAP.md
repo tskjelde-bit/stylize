@@ -29,7 +29,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Gitt en fixture-garderobe genererer `generateOutfits()` alle overdel×underdel-kombinasjoner, velger auto-best sko per kombo, og returnerer topp 10–12 sortert etter antrekk-score (snitt av par-scores + 60-30-10-bonus) med `createdAt` desc som tiebreak
   4. Nær-svart (L≤10%) og nær-hvit (L≥95%) behandles som nøytral uavhengig av numerisk hue; multi-bånds-klassifikator fanger opp beige/navy/charcoal som nøytrale
   5. Hele motoren er dekket av Vitest unit-tester uten framework-avhengighet; testene kjører grønt i CI
-**Plans**: TBD
+**Plans**: 4 plans
+  - [ ] 01-01-PLAN.md — Scaffold (Vite + Svelte 5 + TS + Tailwind v4 + Vitest + culori) + constants + types + fixtures
+  - [ ] 01-02-PLAN.md — Pure math modules (hue seam-safe, multi-band neutral classifier, phantom-hue normalize)
+  - [ ] 01-03-PLAN.md — Harmony rule matcher (priority-ordered) + outfit scorer with OKLCH-backed 60-30-10 bonus
+  - [ ] 01-04-PLAN.md — Outfit generator (Cartesian + auto-best-shoe + top-12 ranking) + npm run demo
 
 ### Phase 2: Data & Tilstand
 **Goal**: Et versjonert, krasj-sikkert persistens-lag og en reaktiv tilstands-store som løser hele garderobe-datamodellen, slik at UI-en i senere faser aldri trenger å snakke direkte med storage eller domenefunksjoner.
@@ -74,7 +78,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fargemotor | 0/TBD | Not started | - |
+| 1. Fargemotor | 0/4 | Not started | - |
 | 2. Data & Tilstand | 0/TBD | Not started | - |
 | 3. Garderobe | 0/TBD | Not started | - |
 | 4. Antrekk, Fargehjul & Polish | 0/TBD | Not started | - |
