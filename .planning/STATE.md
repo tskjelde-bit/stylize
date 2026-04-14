@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-04-14T16:27:00Z"
+last_updated: "2026-04-14T16:51:57.784Z"
 progress:
   total_phases: 4
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 14
-  completed_plans: 13
+  completed_plans: 14
 ---
 
 # Project State
@@ -22,20 +22,20 @@ See: .planning/PROJECT.md (updated 2026-04-14)
 
 ## Current Position
 
-Phase: 4 of 4 (Antrekk, Fargehjul & Polish) — IN PROGRESS
+Phase: 4 of 4 (Antrekk, Fargehjul & Polish) — COMPLETE
 Current Plan: 3 of 3
 Total Plans in Phase: 3
-Status: Wave 1 closed — both 04-01 (OutfitCard primitives) and 04-02 (ColorWheel) complete with SUMMARIES published. Plan 04-01 shipped 7 files + nb.antrekk extension (regler, emptyForCategory, score, hjul); ANTR-04/05/07 satisfied at primitive level. Plan 04-02 shipped wheel.ts + ColorWheel.svelte; HJUL-01..04 complete. Full suite 221/221 green (191 baseline + 12 format + 18 wheel). svelte-check + lint + build all clean. Only Plan 04-03 (AntrekkView wiring + App.svelte mount + UI-07 audit + human editorial checkpoint) remains before Phase 4 — and the whole v1.0 milestone — is complete.
-Last activity: 2026-04-14 — Plan 04-01 shipped in 4 atomic commits: 8b85ac6 (Task 1 RED — failing format tests + nb antrekk keys), dd938c0 (Task 1 GREEN — format helpers), b48d9ae (Task 2 — 4 primitives: ProportionBar/PlaggDotRow/HarmonyBreakdown/MissingCategoryHint), 9827657 (Task 3 — OutfitCard composition). Two Rule deviations auto-fixed inline: (1) Rule 3 blocking — noUncheckedIndexedAccess flagged outfit.plagg[i]/outfit.pairHits[i] in HarmonyBreakdown, resolved via typed Row tuple ($derived<readonly [Row,Row,Row]>) with explicit 'as HarmonyHit'/'as Plagg' casts anchored to the Outfit generator contract (Phase 1 SC-3); (2) Rule 1 bug — OutfitCard shorthand `{sko}` did not match local variable `sho`, corrected with explicit `sko={sho}` binding. ~4m execution. Concurrent 04-02 SUMMARY landed minutes prior; both plans converged cleanly with no merge conflicts.
+Status: v1.0 MILESTONE COMPLETE. Plan 04-03 shipped: AntrekkView mounts the live Antrekk tab (ColorWheel + keyed OutfitCard list + per-kategori MissingCategoryHint branching + generic-empty branch), App.svelte replaces its placeholder, `nb.antrekk.placeholder` pruned (staged dictionary migration closed), Chip + PlaggForm.close patched to ≥44×44 tap targets (invisible ::before on Chip, min-*+inline-flex on PlaggForm). 36/36 editorial + functional checkpoint PASSED on first pass with zero inline fixes — ANTR-04/ANTR-05/ANTR-06/ANTR-07, HJUL-01..04, UI-07 all verified live. All 38 v1 requirements satisfied. Automated gates green: `npm run check` 0 errors, `npm run lint` 0 errors, `npm test` 221/221, `npm run build` clean.
+Last activity: 2026-04-14 — Plan 04-03 shipped in 2 atomic commits: 7df1020 (Task 1 — AntrekkView.svelte + App.svelte mount + nb.ts placeholder removal) and 46ce00c (Task 2 — Chip ::before hit-area + PlaggForm .close min-*). Task 3 human-verify checkpoint returned "approved" with zero fixes. No Rule 1/2/3 deviations during execution. ~7min from checkpoint-resume to plan finalisation.
 
-Progress: [█████████░] 93% (13/14 plans)
+Progress: [██████████] 100% (14/14 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 13 (Phase 4 wave 1: 04-01 + 04-02 landed in parallel)
-- Average duration: ~11.0m (inflated by 03-04's 100-min human-checkpoint window)
-- Total execution time: ~155m
+- Total plans completed: 14 (all phases, v1.0 milestone complete)
+- Average duration: ~11.6m (inflated by 03-04's 100-min human-checkpoint window)
+- Total execution time: ~162m
 
 **By Phase:**
 
@@ -44,11 +44,11 @@ Progress: [█████████░] 93% (13/14 plans)
 | 01-fargemotor | 4 | 18m | 4.5m |
 | 02-data-tilstand | 3 | 9m | 3.0m |
 | 03-garderobe | 4 | 116m | 29m |
-| 04-antrekk-fargehjul-polish | 2/3 | ~8m | 4m |
+| 04-antrekk-fargehjul-polish | 3/3 | ~15m | 5m |
 
 **Recent Trend:**
-- Last 5 plans: 03-garderobe P03 (4m), 03-garderobe P04 (~100m), 04-antrekk P02 (4m), 04-antrekk P01 (4m)
-- Trend: Phase 4 wave 1 executed in parallel — 04-01 and 04-02 both ~4m with 1-2 inline auto-fixes each; TDD-first discipline (format.ts + wheel.ts) paid off in clean GREEN passes. No human checkpoints until Plan 04-03.
+- Last 5 plans: 03-garderobe P04 (~100m), 04-antrekk P02 (4m), 04-antrekk P01 (4m), 04-antrekk P03 (7m)
+- Trend: Phase 4 delivered in three clean plans — 04-01 and 04-02 parallel wave (~4m each with 1-2 inline auto-fixes), then 04-03 (~7m) with zero deviations and a first-pass 36/36 editorial checkpoint. TDD-first discipline on pure helpers (format.ts + wheel.ts) paid off: components became thin composition layers with manual verification shifted into the final human checkpoint.
 
 *Updated after each plan completion*
 | Phase 01-fargemotor P01 | 6m | 3 tasks | 22 files |
@@ -64,6 +64,7 @@ Progress: [█████████░] 93% (13/14 plans)
 | Phase 03-garderobe P04 | 100m | 2 tasks | 9 files |
 | Phase 04-antrekk-fargehjul-polish P02 | 4m | 2 tasks | 3 files |
 | Phase 04-antrekk-fargehjul-polish P01 | 4m | 3 tasks | 8 files |
+| Phase 04-antrekk-fargehjul-polish P03 | 7min | 3 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -162,6 +163,15 @@ Recent decisions affecting current work:
 - [Phase 04-antrekk-fargehjul-polish P01]: antrekk.placeholder key retained (not removed) — Plan 04-03 is the only caller that removes it when AntrekkView mounts; removing in 04-01 would leave App.svelte's current `<p>{nb.antrekk.placeholder}</p>` broken until 04-03 lands; precedent for staged dictionary migrations across wave-sibling plans
 - [Phase 04-antrekk-fargehjul-polish P01]: [Rule 3 - Blocking] noUncheckedIndexedAccess flagged outfit.plagg[i]/outfit.pairHits[i] in HarmonyBreakdown — resolved via typed Row tuple + explicit `as HarmonyHit`/`as Plagg` casts anchored to Outfit contract (no runtime overhead; render-hot path)
 - [Phase 04-antrekk-fargehjul-polish P01]: [Rule 1 - Bug] OutfitCard `{sko}` shorthand did not match local variable `sho` — fixed with explicit `sko={sho}` binding; mechanical typo, svelte-check + eslint both caught it immediately
+- [Phase 04-antrekk-fargehjul-polish P03]: AntrekkView reads suggestedOutfits + wardrobeStore directly (no props) — mirrors WardrobeView pattern; avoids prop-drilling through App.svelte; tab-root views own their derived state locally
+- [Phase 04-antrekk-fargehjul-polish P03]: Three-way tab-root branch order is strict: `outfits.length > 0` → cards; `wardrobeStore.plagg.length === 0` → generic onboarding; else → per-kategori MissingCategoryHint(s). Falling through to generic when only one category is missing would lose the actionable per-kategori hint (Pitfall 9)
+- [Phase 04-antrekk-fargehjul-polish P03]: Keyed `{#each}` by composite plagg-id string (`outfit.plagg[0].id + outfit.plagg[1].id + outfit.plagg[2].id`) — outfits re-sort when pairHits change; index keying would misdirect CSS transitions. Pattern generalises to any derived list whose identity is composite
+- [Phase 04-antrekk-fargehjul-polish P03]: $effect clamp on selectedIdx (not reset to 0 on every outfit change) — `if (outfits.length > 0 && selectedIdx >= outfits.length) selectedIdx = 0` preserves user's selection across non-destructive wardrobe tweaks; only clamps when the index is genuinely out of bounds
+- [Phase 04-antrekk-fargehjul-polish P03]: Generic-empty branch reuses `nb.garderobe.emptyTitle/Hint` — Antrekk echoes the Garderobe onboarding instead of introducing new keys; Garderobe owns the primary CTA, Antrekk just signals why it's empty
+- [Phase 04-antrekk-fargehjul-polish P03]: Chip tap-target grown via invisible `::before` pseudo (`inset: -9px; z-index: 0`) + `.chip > * { position: relative; z-index: 1 }` — preserves the exact pixel dimensions the user approved in Phase 3 Plan 03-04 while meeting WCAG 44×44; project-standard idiom for any future primitive that needs a bigger hit area without visible resize
+- [Phase 04-antrekk-fargehjul-polish P03]: PlaggForm.close uses `min-width/min-height: 44px` + `inline-flex` centring (not padding) — the × glyph inherits font-size, padding would enlarge the glyph relative to the hit area; min-* + flex centring keeps the glyph at its approved size. Project-standard idiom for glyph-only icon buttons
+- [Phase 04-antrekk-fargehjul-polish P03]: Staged dictionary migration across wave-sibling plans — 04-01 retained `nb.antrekk.placeholder` so App.svelte's existing placeholder render stayed valid; 04-03 removed it once AntrekkView replaced the last consumer. Pattern: earlier plan keeps deprecated key until later plan removes its last consumer, preventing intermediate broken builds
+- [Phase 04-antrekk-fargehjul-polish P03]: 36/36 first-pass editorial checkpoint — zero inline fixes required. Confirms Phase 1-3 discipline (editorial palette, single-scroll-context, pure helper + thin component split, exhaustive type contracts, keyed reactive lists) held through Phase 4 without leaks. Sets a precedent: when the primitives + math layer is thorough, the final composition checkpoint can be clean
 
 ### Pending Todos
 
@@ -176,5 +186,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-04-14
-Stopped at: Completed 04-01-PLAN.md — Antrekk-card primitives shipped in 4 atomic commits (8b85ac6 Task 1 RED, dd938c0 Task 1 GREEN, b48d9ae Task 2 primitives, 9827657 Task 3 OutfitCard). 12 new format-helper unit tests (221 total, all green). ANTR-04/05/07 satisfied at primitive level: ProportionBar renders 60-30-10 segments in underdel-overdel-sko order with zero border-radius; MissingCategoryHint renders per-kategori Norwegian copy from nb.antrekk.emptyForCategory; OutfitCard composes Fraunces 72px score (tabular-nums, opsz 144) + ProportionBar + PlaggDotRow (3× 56px dots with 1px hairline) + HarmonyBreakdown (● ● Rule · Score rows in pairHits contract order). Whole-card <button type='button' aria-pressed={active}> satisfies UI-07 at the card level; single :hover rule gated behind @media (hover: hover). Two Rule deviations auto-fixed inline: (1) Rule 3 blocking — HarmonyBreakdown tuple indexing resolved via typed Row cast anchored to Outfit generator contract; (2) Rule 1 bug — OutfitCard `{sko}` shorthand corrected to `sko={sho}` explicit binding. ~4min execution. Phase 4 now 2/3 plans complete (both wave 1 done); only 04-03 (AntrekkView wiring + App.svelte mount + UI-07 tap-target audit + human editorial checkpoint) remains before the v1.0 milestone is complete.
+Stopped at: Completed 04-03-PLAN.md — v1.0 MILESTONE COMPLETE. Plan 04-03 shipped in 2 atomic commits: 7df1020 (Task 1 — AntrekkView.svelte + App.svelte mount + nb.antrekk.placeholder removal) and 46ce00c (Task 2 — Chip invisible ::before hit-area + PlaggForm .close min-* + inline-flex). Task 3 human-verify editorial + functional checkpoint PASSED 36/36 on first pass with zero inline fixes (user verdict: "approved"). AntrekkView is the final top-level piece: ColorWheel + keyed OutfitCard list + per-kategori MissingCategoryHint branch + generic-empty branch, all reading directly from suggestedOutfits + wardrobeStore, three-way-branch order is strict (cards > empty > per-kategori). UI-07 tap-target sweep closed: Chip ≥44 tall via invisible pseudo, PlaggForm.close 44×44 via min-* + flex centring, zero bare :hover in src/lib/. All 4 phases, all 38 v1 requirements satisfied. Automated gates: check 0, lint 0, test 221/221, build clean. Next step: /gsd:complete-milestone.
 Resume file: None

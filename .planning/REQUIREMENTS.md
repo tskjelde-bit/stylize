@@ -33,7 +33,7 @@
 - [x] **ANTR-03**: Generator returnerer topp 10–12 rangert etter score; tiebreak på `createdAt` descending
 - [x] **ANTR-04**: Antrekk-kort viser de tre plaggene, total-score (tydelig), og harmoni-breakdown per fargepar (hvilken regel, hvilken par-score) på norsk
 - [x] **ANTR-05**: Antrekk-kort viser 60-30-10 proporsjonal bar fargelagt med plaggenes faktiske farger
-- [ ] **ANTR-06**: Bruker kan velge et antrekk fra listen for å vise det i fargehjulet
+- [x] **ANTR-06**: Bruker kan velge et antrekk fra listen for å vise det i fargehjulet
 - [x] **ANTR-07**: Når garderoben mangler plagg i kategori overdel/underdel/sko, vises spesifikk melding per manglende kategori (ikke kun generisk onboarding)
 
 ### Fargehjul
@@ -59,7 +59,7 @@
 - [x] **UI-04**: CSS-basert iPhone-device-frame vises på desktop (≥641px); skjules på ekte mobil (≤640px) hvor appen fyller skjermen
 - [x] **UI-05**: Appen inne i device-frame bruker `svh`/`%`/`rem` for høyde — ikke `vh` — og har ett enkelt scroll-kontekst (ingen doble scrollbars)
 - [x] **UI-06**: Topp-navigasjon mellom to tabs: Garderobe | Antrekk
-- [ ] **UI-07**: Tap-targets ≥44×44px på mobil; `:hover`-effekter gated bak `@media (hover: hover)`
+- [x] **UI-07**: Tap-targets ≥44×44px på mobil; `:hover`-effekter gated bak `@media (hover: hover)`
 
 ## v2 Requirements
 
@@ -109,7 +109,7 @@
 | ANTR-03 | Phase 1 | Complete |
 | ANTR-04 | Phase 4 | Complete |
 | ANTR-05 | Phase 4 | Complete |
-| ANTR-06 | Phase 4 | Pending |
+| ANTR-06 | Phase 4 | Complete |
 | ANTR-07 | Phase 4 | Complete |
 | PERS-01 | Phase 2 | Complete |
 | PERS-02 | Phase 2 | Complete |
@@ -133,7 +133,7 @@
 | UI-04 | Phase 3 | Complete |
 | UI-05 | Phase 3 | Complete |
 | UI-06 | Phase 3 | Complete |
-| UI-07 | Phase 4 | Pending |
+| UI-07 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 38 total

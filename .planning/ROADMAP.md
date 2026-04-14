@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Fargemotor** - Ren TypeScript HSL-harmoni-engine og antrekk-generator med full testdekning, null UI
 - [x] **Phase 2: Data & Tilstand** - Versjonert localStorage-adapter og reaktiv Svelte-store med avledede selectors
 - [x] **Phase 3: Garderobe** - Editorial app-shell med iPhone-device-frame, norsk UI og komplett plagg-CRUD inkl. HSL color picker (completed 2026-04-14)
-- [ ] **Phase 4: Antrekk, Fargehjul & Polish** - Rangert antrekk-liste, harmoni-breakdown, SVG-fargehjul, 60-30-10-bar og mobil-polish
+- [x] **Phase 4: Antrekk, Fargehjul & Polish** - Rangert antrekk-liste, harmoni-breakdown, SVG-fargehjul, 60-30-10-bar og mobil-polish (completed 2026-04-14)
 
 ## Phase Details
 
@@ -91,7 +91,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Fargemotor | 4/4 | Complete    | 2026-04-14 |
 | 2. Data & Tilstand | 3/3 | Complete    | 2026-04-14 |
 | 3. Garderobe | 4/4 | Complete    | 2026-04-14 |
-| 4. Antrekk, Fargehjul & Polish | 2/3 | In Progress | - |
+| 4. Antrekk, Fargehjul & Polish | 3/3 | Complete   | 2026-04-14 |
 
 ---
 *Roadmap created: 2026-04-14*
