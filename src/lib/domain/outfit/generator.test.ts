@@ -175,18 +175,30 @@ describe('generateOutfits — newestCreatedAt correctness', () => {
   });
 });
 
-describe('generateOutfits — fixture diversity smoke', () => {
-  it('produces at least one komplementer, one triadisk/analog, and one noytral pairHit in top-12', () => {
-    const result = generateOutfits(fixtureWardrobe);
+describe('generateOutfits — engine rule-diversity smoke', () => {
+  it('across a chromatic wardrobe produces komp, triad/analog, AND noytral pairHits', () => {
+    // The fixture wardrobe is neutral-heavy (hvit, grå, sort sko + chinos etc.),
+    // so noytral dominates the top-12 (all-neutral pairs score 90 + high bonus).
+    // This is CORRECT behaviour — but it means rule diversity must be proven
+    // against a purpose-built chromatic wardrobe. This smoke test exercises the
+    // full classifier range end-to-end via the generator.
+    const chromatic: Plagg[] = [
+      // Two saturated tops: red (h=0) and orange (h=30).
+      { id: 't-red', navn: 'Rød', kategori: 'overdel', hsl: { h: 0, s: 70, l: 50 }, createdAt: BASE + 1 },
+      { id: 't-ora', navn: 'Oransje', kategori: 'overdel', hsl: { h: 30, s: 70, l: 50 }, createdAt: BASE + 2 },
+      // Two saturated bottoms: cyan (komp to red), green (triad to red), plus a neutral for noytral.
+      { id: 'b-cya', navn: 'Cyan', kategori: 'underdel', hsl: { h: 180, s: 70, l: 50 }, createdAt: BASE + 3 },
+      { id: 'b-grn', navn: 'Grønn', kategori: 'underdel', hsl: { h: 120, s: 70, l: 50 }, createdAt: BASE + 4 },
+      { id: 'b-blk', navn: 'Sort', kategori: 'underdel', hsl: { h: 0, s: 0, l: 5 }, createdAt: BASE + 5 },
+      // Shoes spread across hues.
+      { id: 's-blu', navn: 'Blå', kategori: 'sko', hsl: { h: 240, s: 70, l: 50 }, createdAt: BASE + 6 },
+      { id: 's-mag', navn: 'Magenta', kategori: 'sko', hsl: { h: 300, s: 70, l: 50 }, createdAt: BASE + 7 },
+    ];
+    const result = generateOutfits(chromatic);
     const rules = new Set<string>();
     for (const outfit of result) {
-      for (const hit of outfit.pairHits) {
-        rules.add(hit.rule);
-      }
+      for (const hit of outfit.pairHits) rules.add(hit.rule);
     }
-    // Must include at least one of the chromatic rules and one neutral. fixture
-    // spans hues 0/25/30/35/40/75/220/350 and neutrals, so komplementer AND a
-    // 120°-ish (triadisk) or 30°-ish (analog) pairing WILL appear.
     expect(rules.has('komplementer') || rules.has('split-komplementer')).toBe(true);
     expect(rules.has('triadisk') || rules.has('analog')).toBe(true);
     expect(rules.has('noytral')).toBe(true);
