@@ -38,6 +38,9 @@ function installMemoryStorage(opts?: { quota?: number; readThrows?: boolean }) {
   return map;
 }
 
+// Keep helper alive for Task 2 extensions; current Task 1 suite doesn't stub storage.
+void installMemoryStorage;
+
 beforeEach(() => {
   vi.unstubAllGlobals();
 });
