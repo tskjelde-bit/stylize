@@ -10,6 +10,11 @@ export default defineConfig({
     alias: {
       $lib: fileURLToPath(new URL('./src/lib', import.meta.url)),
     },
+    // Svelte 5 `mount()` is only shipped from the browser entry; vitest's default node
+    // resolution pulls `svelte/index-server` which throws `lifecycle_function_unavailable`
+    // in component-mount tests. Forcing the `browser` export condition makes Svelte
+    // components + mount() / flushSync() work under jsdom. Logic-only tests are unaffected.
+    conditions: ['browser'],
   },
   test: {
     environment: 'node',
