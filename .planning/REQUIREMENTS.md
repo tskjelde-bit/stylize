@@ -19,10 +19,10 @@
 
 - [x] **FARGE-01**: Motor eksponerer ren `hueDistance(a, b)` som håndterer 0°/360°-seam korrekt (returnerer 0–180)
 - [x] **FARGE-02**: Motor klassifiserer farger som nøytral (svart/hvit/grå/beige) basert på flerbånds-klassifikator — ikke bare saturation-terskel
-- [ ] **FARGE-03**: Motor matcher et fargepar mot harmoni-regler: komplementær (180°±25°), triadisk (120°±25°), split-komplementær (150°±20°), analog (30°±20°), monokromatisk (samme hue, ulik S/L), nøytral (én eller begge nøytrale)
-- [ ] **FARGE-04**: Motor beregner par-score per regel (høyest: komplementær/nøytral; lavest: dissonans); regelen som traff lagres som attribusjon
-- [ ] **FARGE-05**: Motor beregner antrekk-score (0–100) som gjennomsnitt av alle fargepar-scores i antrekket
-- [ ] **FARGE-06**: Motor legger til 60-30-10-bonus basert på kategori-vektede proporsjoner (underdel dominant, overdel sekundær, sko accent); bruker OKLCH L for visuell vekt
+- [x] **FARGE-03**: Motor matcher et fargepar mot harmoni-regler: komplementær (180°±25°), triadisk (120°±25°), split-komplementær (150°±20°), analog (30°±20°), monokromatisk (samme hue, ulik S/L), nøytral (én eller begge nøytrale)
+- [x] **FARGE-04**: Motor beregner par-score per regel (høyest: komplementær/nøytral; lavest: dissonans); regelen som traff lagres som attribusjon
+- [x] **FARGE-05**: Motor beregner antrekk-score (0–100) som gjennomsnitt av alle fargepar-scores i antrekket
+- [x] **FARGE-06**: Motor legger til 60-30-10-bonus basert på kategori-vektede proporsjoner (underdel dominant, overdel sekundær, sko accent); bruker OKLCH L for visuell vekt
 - [x] **FARGE-07**: Nær-svart (L≤10%) og nær-hvit (L≥95%) behandles som nøytral uavhengig av numerisk hue
 - [x] **FARGE-08**: Motor er ren TypeScript uten framework-avhengighet; alle regler dekket av Vitest unit-tester inkludert seam-crossing-fixtures
 
@@ -98,10 +98,10 @@
 |-------------|-------|--------|
 | FARGE-01 | Phase 1 | Complete |
 | FARGE-02 | Phase 1 | Complete |
-| FARGE-03 | Phase 1 | Pending |
-| FARGE-04 | Phase 1 | Pending |
-| FARGE-05 | Phase 1 | Pending |
-| FARGE-06 | Phase 1 | Pending |
+| FARGE-03 | Phase 1 | Complete |
+| FARGE-04 | Phase 1 | Complete |
+| FARGE-05 | Phase 1 | Complete |
+| FARGE-06 | Phase 1 | Complete |
 | FARGE-07 | Phase 1 | Complete |
 | FARGE-08 | Phase 1 | Complete |
 | ANTR-01 | Phase 1 | Pending |
