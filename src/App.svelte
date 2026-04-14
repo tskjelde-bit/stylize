@@ -1,6 +1,7 @@
 <script lang="ts">
   import DeviceFrame from '$lib/ui/DeviceFrame.svelte';
   import Header from '$lib/ui/Header.svelte';
+  import WardrobeView from '$lib/ui/wardrobe/WardrobeView.svelte';
   import { nb } from '$lib/i18n';
 
   type Tab = 'garderobe' | 'antrekk';
@@ -10,9 +11,7 @@
 <DeviceFrame>
   <Header bind:active={activeTab} />
   {#if activeTab === 'garderobe'}
-    <div class="garderobe-placeholder">
-      <!-- WardrobeView lands in Plan 03-02 -->
-    </div>
+    <WardrobeView />
   {:else}
     <div class="antrekk-placeholder">
       <p>{nb.antrekk.placeholder}</p>
@@ -21,7 +20,6 @@
 </DeviceFrame>
 
 <style>
-  .garderobe-placeholder,
   .antrekk-placeholder {
     display: grid;
     place-items: center;
