@@ -2,33 +2,51 @@
 
 ## What This Is
 
-En mobilfokusert webapp der brukeren bygger en digital garderobe (plagg med navn, kategori og farge) og får antrekksforslag rangert etter fargeharmoni basert på fargeteori i HSL-rommet. Appen presenteres inne i en visuell iPhone-mockup på desktop og fyller skjermen på mobil. For personlig bruk — ekte garderobe-planlegging.
+En mobilfokusert webapp der brukeren bygger en digital garderobe (plagg med navn, kategori og farge) og får antrekksforslag rangert etter fargeharmoni basert på fargeteori i HSL-rommet. Appen presenteres inne i en visuell iPhone-mockup på desktop og fyller skjermen på mobil. For personlig bruk — ekte garderobe-planlegging. **v1.0 shipped 2026-04-14.**
 
 ## Core Value
 
 Brukeren får objektivt godt harmonerende antrekksforslag fra sin egen garderobe, uten å stole på AI eller magefølelse — ren fargeteori, transparent score, tydelig forklaring.
 
+## Current State
+
+**Shipped:** v1.0 MVP (2026-04-14) — all 38 v1 requirements delivered across 4 phases, 14 plans, 221 tests.
+
+- **Stack:** Svelte 5 (runes) + TypeScript + Vite + Tailwind v4 + Vitest + culori (for OKLCH)
+- **Size:** 5,400 LOC (src), production build 97.92 kB JS / 29.52 kB CSS
+- **Persistence:** localStorage, versioned envelope (SCHEMA_VERSION=1), atomic two-key write
+- **UI:** Editorial dark theme, iPhone device-frame on desktop + fullscreen on mobile, custom HSL ColorPicker (no native type=color), centralized Norwegian dictionary, no SaaS component-kit dependencies
+- **Tests:** 221/221 passing, svelte-check 0 errors, ESLint 0 errors
+- **Known tech debt:** see [v1.0 audit](milestones/v1.0-MILESTONE-AUDIT.md) — one v2-tagged TODO (cross-tab sync), one aria-label nit, one unused component
+
 ## Requirements
 
-### Validated
+### Validated (v1.0)
 
-(None yet — ship to validate)
+- ✓ Bruker kan legge til plagg med navn, kategori og farge via custom HSL color picker — v1.0 (GARD-01, GARD-02)
+- ✓ Bruker kan redigere og slette plagg — v1.0 (GARD-03, GARD-04)
+- ✓ Garderobe vises som grid med fargeprikk, filterbar på kategori — v1.0 (GARD-05, GARD-06, GARD-07)
+- ✓ Fargeharmoni-score (0–100) via HSL-regler + 60-30-10-bonus — v1.0 (FARGE-01..08)
+- ✓ Antrekk-generator: overdel × underdel kombinasjoner, auto-best sko, topp 10–12 rangert — v1.0 (ANTR-01, ANTR-02, ANTR-03)
+- ✓ Antrekk-kort med total-score og harmoni-breakdown per fargepar (norsk regel-label) — v1.0 (ANTR-04, ANTR-05, ANTR-07)
+- ✓ Interaktivt canvas-bitmap fargehjul plotter farger + tegner harmoni-linjer — v1.0 (HJUL-01..04, ANTR-06)
+- ✓ Ytterplagg/tilbehør lagres men ikke i auto-kombinasjoner — v1.0
+- ✓ localStorage-persistens med versjonert envelope + corrupt-recovery — v1.0 (PERS-01..05)
+- ✓ Tom start med norsk onboarding-hint — v1.0 (GARD-07)
+- ✓ Norsk UI via sentralisert dictionary — v1.0 (UI-01)
+- ✓ Mørk editorial estetikk — v1.0 (UI-02, UI-03)
+- ✓ Mobile-first med iPhone device-frame på desktop — v1.0 (UI-04, UI-05, UI-06)
+- ✓ Tap-targets ≥44×44 + hover gating — v1.0 (UI-07)
 
 ### Active
 
-- [ ] Bruker kan legge til plagg med navn, kategori (overdel/underdel/sko/ytterplagg/tilbehør) og farge via color picker
-- [ ] Bruker kan redigere og slette plagg
-- [ ] Garderobe vises som grid med fargeprikk per plagg, gruppert/filterbar på kategori
-- [ ] Appen beregner fargeharmoni-score (0–100) for et antrekk basert på HSL-regler (komplementær/triadisk/split-komplementær/analog/monokromatisk/nøytral) + 60-30-10-bonus
-- [ ] Appen genererer alle kombinasjoner av overdel × underdel, velger automatisk best-matchende sko per kombo, og viser topp 10–12 rangert etter score
-- [ ] Antrekk-kort viser plaggene, total-score og harmoni-breakdown per fargepar (hvilken regel som traff)
-- [ ] Interaktivt SVG-fargehjul plotter fargene til valgt antrekk og tegner linjer mellom dem
-- [ ] Ytterplagg og tilbehør lagres i garderoben men inngår ikke i auto-kombinasjoner (v1)
-- [ ] Data persisteres i window.localStorage mellom sesjoner
-- [ ] Tom start-tilstand med onboarding-hint ("Legg til ditt første plagg")
-- [ ] Norsk UI
-- [ ] Mørkt tema med editorial/magasin-estetikk (ikke generisk)
-- [ ] Mobile-first, presentert i iPhone-device-frame på desktop, fullskjerm på mobil
+(Next milestone to be scoped via `/gsd:new-milestone`. Candidates surfaced during v1.0:)
+
+- [ ] Cross-tab storage sync (TODO(UXV2-06) — deferred from v1.0)
+- [ ] Favoritter / save specific outfits
+- [ ] Pedagogical harmony explanation fold-out per kort
+- [ ] Sort / filter outfits on score threshold or rule type
+- [ ] Colorblind-friendly palette toggle
 
 ### Out of Scope
 
@@ -44,31 +62,35 @@ Brukeren får objektivt godt harmonerende antrekksforslag fra sin egen garderobe
 
 ## Context
 
-- Personlig bruk — brukeren skal faktisk bruke appen til å planlegge antrekk fra egen garderobe
-- Client-side only: all logikk kjører i browser, ingen server
-- Fargeteori-algoritmen er kjernen og må være transparent (forklare *hvorfor* et antrekk scorer som det gjør)
-- Estetisk ambisjon: editorial/magasin-look skiller den fra generiske AI-utility-apper
-- iPhone-device-frame signaliserer at dette er en mobile-first-opplevelse selv når den vises på desktop
+- **Personlig bruk** — brukeren bruker appen til å planlegge antrekk fra egen garderobe
+- **Client-side only** — ingen server, alt kjører i browser
+- **Fargeteori er kjernen** — transparent forklaring av *hvorfor* et antrekk scorer som det gjør
+- **Editorial estetikk** — skiller fra generiske AI-utility-apper (validert: ingen SaaS-komponenter leaked)
+- **iPhone device-frame** — signaliserer mobile-first selv på desktop
 
 ## Constraints
 
-- **Stack**: Kun client-side (ingen backend). Ren web (HTML/CSS/JS eller moderne SPA-rammeverk).
+- **Stack**: Client-side (ingen backend). Svelte 5 + TS + Vite + Tailwind v4 + Vitest + culori.
 - **Persistens**: window.localStorage — spec-krav, ingen database.
-- **Språk**: All UI-tekst på norsk.
-- **Plattform**: Mobile-first. iPhone-device-frame som presentasjonsshell på desktop.
-- **Estetikk**: Mørkt tema, editorial/magasin. Må ikke se generisk ut.
+- **Språk**: All UI-tekst på norsk via sentralisert `nb.ts`-dictionary.
+- **Plattform**: Mobile-first. iPhone device-frame på desktop.
+- **Estetikk**: Mørkt tema, editorial/magasin. Ingen SaaS-komponentbiblioteker (validert i v1.0 audit).
 - **Fargelogikk**: HSL-basert, deterministisk, ingen AI/ML.
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Ingen bilder/ikoner — kun farge per plagg | Ren fargefokus er selve poenget; bilder vil distrahere fra harmoni-visualiseringen | — Pending |
-| Ytterplagg/tilbehør utenfor auto-kombo i v1 | Holder kombo-kompleksiteten håndterbar; kan utvides i v2 | — Pending |
-| Auto-velg beste sko per overdel+underdel | Reduserer støy i topp-10-listen; unngår at samme base-kombo dominerer med bare sko-variasjon | — Pending |
-| localStorage (ikke IndexedDB) | Spec spesifiserer window.storage; datamengde er liten (få hundre plagg maks) | — Pending |
-| iPhone-device-frame på desktop | Signaliserer mobile-first og gir presentasjons-verdi; faller bort på ekte mobil | — Pending |
-| Tom start + onboarding-hint (ingen seed-data) | Personlig bruk — brukeren vil ha sin egen garderobe fra dag én | — Pending |
+| Ingen bilder/ikoner — kun farge per plagg | Ren fargefokus er selve poenget | ✓ Good (v1.0) — editorial feel validert, kort fungerer uten bilder |
+| Ytterplagg/tilbehør utenfor auto-kombo i v1 | Holder kombo-kompleksiteten håndterbar | ✓ Good (v1.0) — garderoben støtter dem, bruker kan utvide v2 |
+| Auto-velg beste sko per overdel+underdel | Reduserer støy i topp-10-listen | ✓ Good (v1.0) — argmax-logikk, tester bekrefter deterministisk output |
+| localStorage (ikke IndexedDB) | Spec-krav; datamengde er liten | ✓ Good (v1.0) — versjonert envelope + atomic write tåler quota/private-mode |
+| iPhone device-frame på desktop | Signaliserer mobile-first | ✓ Good (v1.0) — validert i editorial checkpoint |
+| Tom start + onboarding-hint (ingen seed-data) | Personlig bruk | ✓ Good (v1.0) — tre-veis branch (cards / empty / per-kategori) gir riktig UX |
+| Canvas-bitmap fargehjul (ikke conic-gradient) | Unngå Safari banding + Chrome macOS un-crisp edges | ✓ Good (v1.0) — visuelt crisp på Retina, ingen flimmer |
+| Svelte 5 runes i stedet for stores | Mer direkte reaktivitet, `$derived` egner seg for selectors | ✓ Good (v1.0) — `suggestedOutfits` re-deriverer via array-identity, ingen manuell cache |
+| Sentralisert `nb.ts` typed dictionary | Eliminerer hardkoded norsk spredt i komponenter | ⚠️ Revisit — 1 aria-label i CategoryFilter.svelte:17 smatt gjennom; vurder ESLint-regel |
+| OKLCH-backed 60-30-10-bonus (ikke HSL lightness) | OKLCH er perceptually uniform | ✓ Good (v1.0) — culori brukt, tester bekrefter stabil vekting |
 
 ---
-*Last updated: 2026-04-14 after initialization*
+*Last updated: 2026-04-14 after v1.0 milestone*
