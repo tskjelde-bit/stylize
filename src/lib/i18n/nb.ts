@@ -52,7 +52,6 @@ export const nb = {
     planeAriaLabel: 'Fargetone og lyshet',
   },
   antrekk: {
-    placeholder: 'Antrekk kommer i neste fase.', // retained; 04-03 deletes
     regler: {
       komplementer: 'Komplementær',
       triadisk: 'Triadisk',
