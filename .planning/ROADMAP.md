@@ -87,7 +87,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Fargemotor | 4/4 | Complete    | 2026-04-14 |
 | 2. Data & Tilstand | 3/3 | Complete    | 2026-04-14 |
-| 3. Garderobe | 4/4 | Complete   | 2026-04-14 |
+| 3. Garderobe | 4/4 | Complete    | 2026-04-14 |
 | 4. Antrekk, Fargehjul & Polish | 0/TBD | Not started | - |
 
 ---
