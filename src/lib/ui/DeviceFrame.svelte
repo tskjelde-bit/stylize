@@ -60,6 +60,10 @@
     padding-bottom: env(safe-area-inset-bottom);
     overflow-y: auto;
     overflow-x: hidden;
+    /* Flex column so children (Header + active view) can share the screen height —
+       WardrobeView claims remaining space via flex:1 so its modal backdrop fills screen. */
+    display: flex;
+    flex-direction: column;
   }
 
   /* Desktop: show the iPhone 15 Pro frame */
@@ -71,12 +75,20 @@
       height: 100svh;
       background: var(--color-ink);
       overflow: hidden;
+      /* Fit the 868px-tall frame into any viewport by scaling proportionally.
+         Leaves 48px breathing room so shadows aren't clipped. */
+      --frame-fit-scale: min(
+        1,
+        calc((100svh - 48px) / (var(--frame-screen-h) + 2 * var(--frame-bezel)))
+      );
     }
     .bezel {
       width: calc(var(--frame-screen-w) + 2 * var(--frame-bezel));
       height: calc(var(--frame-screen-h) + 2 * var(--frame-bezel));
       padding: var(--frame-bezel);
       border-radius: var(--frame-outer-radius);
+      transform: scale(var(--frame-fit-scale));
+      transform-origin: center center;
       /* Subtle titanium finish — highlight across 135° axis */
       background: linear-gradient(
         135deg,
@@ -130,6 +142,8 @@
       padding-bottom: 0;
       overflow-y: auto;
       overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
     }
   }
 </style>

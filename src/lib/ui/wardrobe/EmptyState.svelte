@@ -16,10 +16,12 @@
 
 <style>
   .empty {
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 16px;
-    min-height: 60%;
+    flex: 1;
     padding: 32px 16px;
     text-align: center;
   }

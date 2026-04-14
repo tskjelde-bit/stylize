@@ -65,9 +65,18 @@
   .wardrobe-view {
     /* position: relative so PlaggForm's position: absolute backdrop anchors here
        (not to the <html> viewport). Keeps the modal inside .app-viewport on desktop
-       AND inside the fullscreen .screen on mobile. */
+       AND inside the fullscreen .screen on mobile.
+       flex: 1 so we claim remaining vertical space in .app-viewport — without this
+       the wrapper is only as tall as its content and the modal backdrop clips. */
     position: relative;
     width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .view {
+    flex: 1;
   }
   .view {
     display: flex;
