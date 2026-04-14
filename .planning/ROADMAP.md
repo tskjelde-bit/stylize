@@ -77,8 +77,8 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. Når garderoben mangler plagg i overdel/underdel/sko, viser antrekk-fanen en spesifikk norsk melding per manglende kategori i stedet for generisk onboarding
   5. Alle interaktive elementer har tap-targets ≥44×44px på mobil; `:hover`-effekter er gated bak `@media (hover: hover)` så de ikke "klistrer" på touch-enheter
 **Plans**: 3 plans
-  - [ ] 04-01-PLAN.md — Antrekk-card primitives: format helpers (TDD), nb.ts extension, ProportionBar, PlaggDotRow, HarmonyBreakdown, OutfitCard, MissingCategoryHint
-  - [ ] 04-02-PLAN.md — ColorWheel: canvas-bitmap hue disc at DPR + reactive SVG dots + chord styling per HarmonyRule (TDD for wheel.ts)
+  - [x] 04-01-PLAN.md — Antrekk-card primitives: format helpers (TDD), nb.ts extension, ProportionBar, PlaggDotRow, HarmonyBreakdown, OutfitCard, MissingCategoryHint
+  - [x] 04-02-PLAN.md — ColorWheel: canvas-bitmap hue disc at DPR + reactive SVG dots + chord styling per HarmonyRule (TDD for wheel.ts)
   - [ ] 04-03-PLAN.md — AntrekkView wiring + App.svelte mount + UI-07 tap-target/hover audit + human editorial checkpoint
 
 ## Progress
@@ -91,7 +91,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Fargemotor | 4/4 | Complete    | 2026-04-14 |
 | 2. Data & Tilstand | 3/3 | Complete    | 2026-04-14 |
 | 3. Garderobe | 4/4 | Complete    | 2026-04-14 |
-| 4. Antrekk, Fargehjul & Polish | 0/3 | Not started | - |
+| 4. Antrekk, Fargehjul & Polish | 2/3 | In Progress | - |
 
 ---
 *Roadmap created: 2026-04-14*

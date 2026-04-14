@@ -31,10 +31,10 @@
 - [x] **ANTR-01**: Generator produserer alle kombinasjoner av overdel × underdel
 - [x] **ANTR-02**: For hver overdel+underdel-kombo velger generatoren automatisk skoen som gir høyest totalscore
 - [x] **ANTR-03**: Generator returnerer topp 10–12 rangert etter score; tiebreak på `createdAt` descending
-- [ ] **ANTR-04**: Antrekk-kort viser de tre plaggene, total-score (tydelig), og harmoni-breakdown per fargepar (hvilken regel, hvilken par-score) på norsk
-- [ ] **ANTR-05**: Antrekk-kort viser 60-30-10 proporsjonal bar fargelagt med plaggenes faktiske farger
+- [x] **ANTR-04**: Antrekk-kort viser de tre plaggene, total-score (tydelig), og harmoni-breakdown per fargepar (hvilken regel, hvilken par-score) på norsk
+- [x] **ANTR-05**: Antrekk-kort viser 60-30-10 proporsjonal bar fargelagt med plaggenes faktiske farger
 - [ ] **ANTR-06**: Bruker kan velge et antrekk fra listen for å vise det i fargehjulet
-- [ ] **ANTR-07**: Når garderoben mangler plagg i kategori overdel/underdel/sko, vises spesifikk melding per manglende kategori (ikke kun generisk onboarding)
+- [x] **ANTR-07**: Når garderoben mangler plagg i kategori overdel/underdel/sko, vises spesifikk melding per manglende kategori (ikke kun generisk onboarding)
 
 ### Fargehjul
 
@@ -107,10 +107,10 @@
 | ANTR-01 | Phase 1 | Complete |
 | ANTR-02 | Phase 1 | Complete |
 | ANTR-03 | Phase 1 | Complete |
-| ANTR-04 | Phase 4 | Pending |
-| ANTR-05 | Phase 4 | Pending |
+| ANTR-04 | Phase 4 | Complete |
+| ANTR-05 | Phase 4 | Complete |
 | ANTR-06 | Phase 4 | Pending |
-| ANTR-07 | Phase 4 | Pending |
+| ANTR-07 | Phase 4 | Complete |
 | PERS-01 | Phase 2 | Complete |
 | PERS-02 | Phase 2 | Complete |
 | PERS-03 | Phase 2 | Complete |
