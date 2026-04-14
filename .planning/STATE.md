@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-04-14T12:44:27.366Z"
+last_updated: "2026-04-14T14:30:00.000Z"
 progress:
   total_phases: 3
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 11
-  completed_plans: 10
+  completed_plans: 11
 ---
 
 # Project State
@@ -22,20 +22,20 @@ See: .planning/PROJECT.md (updated 2026-04-14)
 
 ## Current Position
 
-Phase: 3 of 4 (Garderobe) — IN PROGRESS
+Phase: 3 of 4 (Garderobe) — COMPLETE
 Current Plan: 4 of 4
 Total Plans in Phase: 4
-Status: Plan 03-03 complete — ColorPicker (custom 2D HSL plane + sat slider + hex + 140px live swatch; pointer-capture + touch-action:none; culori hex I/O) and PlaggForm (absolutely-positioned modal, NOT native <dialog>; add/edit/delete CRUD + inline delete confirm) shipped; WardrobeView renders PlaggForm gated on formMode; nb.picker.planeAriaLabel added for i18n discipline. All gates green: svelte-check 0/0, lint 0, build OK, 174/174 tests pass, dev server boots HTTP 200. Requirements GARD-01..04 now observable; full GARD-01..07 surface complete. Ready for Plan 03-04 (component tests + editorial-aesthetic human checkpoint).
-Last activity: 2026-04-14 — 03-03 mutation surface landed in 2 atomic commits (3dd72e1 Task 1 ColorPicker, 5306d80 Task 2 PlaggForm + WardrobeView wiring + nb entry); three auto-fixes (Rule 3 blocking × 2: Svelte 5 `state_referenced_locally` on PlaggForm mode/plaggId → wrapped in `untrack()`; exactOptionalPropertyTypes mismatch on `plaggId?: string` → `plaggId?: string | undefined`; Rule 1 bug: hardcoded Norwegian aria-label in ColorPicker → routed through nb.picker.planeAriaLabel).
+Status: Phase 3 complete — Plan 03-04 shipped 17 component tests (PlaggCard, CategoryFilter, ColorPicker; 174 → 191 tests all green) + human editorial-aesthetic checkpoint approved via 36-point protocol with two inline layout fixes applied (viewport-fit frame scaling for short laptops + full-screen modal backdrop via flex-height chain; UI-01 lang attribute corrected to nb-NO). Vitest + Svelte 5 integration pattern established: resolve.conditions:['browser'] in vite.config.ts + $bindable test helpers wrapping parent state in $state runes + jsdom hsl()-to-rgb() tolerance. All 13 Phase 3 requirements (GARD-01..07 + UI-01..06) observable in the running app. Ready for Phase 4 (Antrekk, Fargehjul & Polish).
+Last activity: 2026-04-14 — 03-04 closed Phase 3 in 2 atomic commits (0eae2c5 Task 1 component tests + vite browser config + helper patterns, fc4d57b Task 2 editorial fixes); six auto-fixes inline (Rule 3 × 2 blocking test-infra; Rule 1 × 3 jsdom serialisation + frame clipping + modal backdrop; Rule 2 × 1 lang="nb-NO" a11y). Human editorial verdict: "perfekt" after two narrow layout bug fixes applied live in the checkpoint window — no gap-closure plan needed.
 
-Progress: [█████████░] 91%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 10
-- Average duration: 4.3m
-- Total execution time: 43m
+- Total plans completed: 11
+- Average duration: ~12.1m (inflated by 03-04's 100-min human-checkpoint window)
+- Total execution time: ~143m
 
 **By Phase:**
 
@@ -43,11 +43,11 @@ Progress: [█████████░] 91%
 |-------|-------|-------|----------|
 | 01-fargemotor | 4 | 18m | 4.5m |
 | 02-data-tilstand | 3 | 9m | 3.0m |
-| 03-garderobe | 3 | 16m | 5.3m |
+| 03-garderobe | 4 | 116m | 29m |
 
 **Recent Trend:**
-- Last 5 plans: 02-data-tilstand P03 (1m), 03-garderobe P01 (9m), 03-garderobe P02 (3m), 03-garderobe P03 (4m)
-- Trend: 03-03 (4m) shipped the full mutation surface (ColorPicker + PlaggForm + WardrobeView wiring) with 3 inline auto-fixes (2 × Rule 3 Svelte 5 / TS strict mode compile-errata in the authored templates, 1 × Rule 1 i18n discipline on aria-label). Plans 03-01 pre-shipped every primitive + token + dictionary entry 03-03 needed, and 03-02 pre-plumbed the formMode $state and {#if} placeholder; 03-03 was nearly pure composition despite building the most complex UI in the phase.
+- Last 5 plans: 03-garderobe P01 (9m), 03-garderobe P02 (3m), 03-garderobe P03 (4m), 03-garderobe P04 (~100m including human checkpoint)
+- Trend: 03-04 was a mixed plan — Task 1 (component tests) executed in ~12m with 3 auto-fixes for Vitest+Svelte 5 integration, but Task 2 (human editorial checkpoint) consumed the remaining ~88m as the user walked through the 36-point protocol, reported two layout bugs (frame viewport-fit + modal backdrop), waited for fix commits, and re-verified. The "approved with fixes" outcome was handled inline (not as a gap-closure plan). Phase 3 total 116m is ~3× the other phases because it delivered the entire editorial UI shell + garderobe CRUD + picker + tests + human verification.
 
 *Updated after each plan completion*
 | Phase 01-fargemotor P01 | 6m | 3 tasks | 22 files |
@@ -60,6 +60,7 @@ Progress: [█████████░] 91%
 | Phase 03-garderobe P01 | 9m | 2 tasks | 13 files |
 | Phase 03-garderobe P02 | 3m | 2 tasks | 6 files |
 | Phase 03-garderobe P03 | 4m | 2 tasks | 4 files |
+| Phase 03-garderobe P04 | 100m | 2 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -134,6 +135,14 @@ Recent decisions affecting current work:
 - [Phase 03-garderobe P03]: [Rule 3 - Blocking × 2] PlaggForm initial-props reads triggered Svelte 5 `state_referenced_locally` on `mode`/`plaggId` — wrapped `existingPlagg` ternary in `untrack(() => ...)` from `svelte`; this is the runes-native way to express "yes, initial value is what I want" (form is keyed on mode/plaggId in parent → remount per open → props cannot mutate mid-life); sets a precedent for all keyed form components in Phase 4
 - [Phase 03-garderobe P03]: [Rule 3 - Blocking] `exactOptionalPropertyTypes` mismatch — `plaggId?: string` (optional but if present, must be string) vs `plaggId?: string | undefined` (may be omitted OR explicitly undefined); parent's ternary emits explicit `undefined` so `| undefined` is required; sets style guide: optional props that may receive explicit undefined must declare it
 - [Phase 03-garderobe P03]: [Rule 1 - Bug] Hardcoded `aria-label="Fargetone og lyshet"` in ColorPicker → routed through new `nb.picker.planeAriaLabel` entry; maintains zero-hardcoded-Norwegian discipline in `src/lib/ui/wardrobe/*`
+- [Phase 03-garderobe P04]: Vitest + Svelte 5 jsdom integration requires `resolve.conditions: ['browser']` in vite.config.ts — without it, `mount()` resolves to `svelte/index-server` which throws `lifecycle_function_unavailable`; one-line fix in shared vite config benefits all future component tests
+- [Phase 03-garderobe P04]: $bindable props in Svelte 5 component tests require reactive parent cells — plain `let` closures don't trigger the child's reactive read-path; helper functions (mountFilter, mountPicker) wrap state in `$state` runes (enabled by `.svelte.test.ts` extension activating the Svelte compiler in test bodies)
+- [Phase 03-garderobe P04]: jsdom normalises inline `style="background-color: hsl(...)"` to `rgb(...)` on read-back — color-binding assertions should accept either syntax via combined regex; a second dedicated red-plagg test confirms the binding is wired regardless of jsdom serialisation
+- [Phase 03-garderobe P04]: Component tests target only the three highest-risk UI surfaces (PlaggCard, CategoryFilter, ColorPicker); skipped layout-only components and PlaggForm (full form-submit tests would require mocking wardrobeStore singleton — heavy lift for low ROI given it's the only consumer; covered by manual smoke + human checkpoint)
+- [Phase 03-garderobe P04]: Viewport-fit device-frame idiom — `--frame-fit-scale: min(1, calc((100svh - 48px) / {frame-height}))` + `transform: scale(var(--frame-fit-scale))` on the bezel; tall viewports keep 1.0 (no visible change), short viewports proportionally scale down with breathing room; preserves editorial iPhone-geometry fidelity without per-breakpoint media queries; generalises to any transformed fixed-geometry container
+- [Phase 03-garderobe P04]: Full-screen modal backdrop via flex-height chain — html/body height:100% → `.app-viewport` flex column → view-level wrapper flex:1 → modal `position: absolute; inset: 0` → backdrop covers full screen regardless of content height; applies to any view-rendered modal inside a layout container; the `.wardrobe-view` required explicit flex:1 because its previous content-intrinsic height let the backdrop terminate above short content (empty-state backdrop was only ~120px)
+- [Phase 03-garderobe P04]: Human editorial checkpoint as live iteration — user-identified layout bugs (frame clipping, modal backdrop) were fixed inline within Task 2's execution window, not routed to a gap-closure plan; "approved with fixes" is a valid checkpoint outcome when fixes are narrow, localised (Rule 1/3 scope), and the user can re-verify in the same session
+- [Phase 03-garderobe P04]: UI-01 `index.html` lang attribute corrected from "en" to "nb-NO" — screen readers would announce content in English phonemes despite Norwegian-only UI; a11y + SEO fix with zero visual change (Rule 2 missing critical)
 
 ### Pending Todos
 
@@ -143,10 +152,10 @@ None yet.
 
 - Phase 1: Harmony-score-weighting (60-30-10-bonus vs regel-match) er udefinert — planlegg tuning-pass etter første ekte-garderobe-bruk
 - Phase 1: Multi-bånds nøytral-klassifikator bør valideres mot ~30 håndmerkede ekte plaggfarger (beige+navy er canonical NO-vinter-case)
-- Phase 3: Editorial aesthetikk er execution-dependent (research flag MEDIUM) — vurder design-prototype/mood-board før component-bygg
+- Phase 3: Editorial aesthetikk er execution-dependent (research flag MEDIUM) — RESOLVED 2026-04-14 via Plan 03-04's human verification protocol (36 checks, approved with 2 inline layout fixes)
 
 ## Session Continuity
 
 Last session: 2026-04-14
-Stopped at: Completed 03-03-PLAN.md — ColorPicker + PlaggForm mutation surface shipped. Two new components under `src/lib/ui/wardrobe/`: ColorPicker (custom 2D HSL plane + dedicated saturation slider + hex input with culori ↔ HSL conversion + 140px live swatch at PlaggCard hero-dot scale; pointer-capture + touch-action:none on both plane and slider; keyboard a11y: arrows ±1, Shift+arrows ±10, Home/End snap hue; $bindable<HSL> value prop), PlaggForm (absolutely-positioned modal with navn + kategori Chip row + ColorPicker + save/cancel; edit mode adds tertiary underlined Slett plagg → inline confirm card; ESC/backdrop/× close; first-input autofocus; lastError inline surface in bone accent). WardrobeView gained `position: relative` and renders PlaggForm conditionally on formMode. nb.picker.planeAriaLabel added for i18n discipline. Commits: 3dd72e1 (Task 1 ColorPicker), 5306d80 (Task 2 PlaggForm + WardrobeView wiring + nb entry). Three auto-fixes: Rule 3 blocking × 2 (state_referenced_locally on PlaggForm mode/plaggId → untrack(); exactOptionalPropertyTypes mismatch → plaggId?: string | undefined); Rule 1 bug (hardcoded aria-label → nb.picker.planeAriaLabel). All gates clean: svelte-check 0/0, lint 0, build OK, 174/174 tests pass, dev boots HTTP 200, no native <dialog>, no hardcoded Norwegian. Requirements GARD-01..04 observable; full GARD-01..07 surface complete. Ready for Plan 03-04 (component tests + editorial-aesthetic human checkpoint).
+Stopped at: Completed 03-04-PLAN.md — Phase 3 closed. Task 1 shipped 17 Svelte 5 component tests (PlaggCard × 6, CategoryFilter × 5, ColorPicker × 6) with three Task-1 auto-fixes (Rule 3 × 2: vite.config.ts `resolve.conditions: ['browser']` so Vitest jsdom resolves Svelte to client entry; $bindable test helpers wrap parent state in $state runes via `.svelte.test.ts` extension; Rule 1: jsdom hsl()→rgb() normalisation tolerance). Task 2 human editorial checkpoint walked through the 36-point protocol; user identified two layout bugs and approved after inline fixes: (a) iPhone frame clipped on short laptop viewports — fixed via `--frame-fit-scale: min(1, calc((100svh - 48px) / {frame-height}))` + `transform: scale()` on `.bezel`; (b) PlaggForm backdrop covered only content-height — fixed via flex-height chain (.app-viewport flex column → .wardrobe-view flex:1 → EmptyState flex:1 center); additionally index.html lang corrected from "en" to "nb-NO" (UI-01 a11y). Final verdict: "perfekt". Commits: 0eae2c5 (Task 1 tests + vite config + helper patterns), fc4d57b (Task 2 fixes). All gates clean: 191/191 tests green (174 → 191), lint 0, build OK. All 13 Phase 3 requirements (GARD-01..07 + UI-01..06) observable. Editorial aesthetikk blocker resolved. Phase 3 complete; ready for Phase 4 (Antrekk, Fargehjul & Polish).
 Resume file: None
